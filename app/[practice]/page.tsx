@@ -28,7 +28,7 @@ export async function generateMetadata({
   if (!p) return {};
   const url = `${SITE_URL}/${p.slug}`;
   return {
-    title: `${p.title}: Fees & FAQs`,
+    title: p.metaTitle ?? `${p.title}: Fees & FAQs`,
     description: p.metaDescription,
     alternates: { canonical: url },
     openGraph: {
@@ -235,6 +235,10 @@ const COST_GUIDES: Record<string, { href: string; anchor: string }[]> = {
   ],
   "motorcycle-accident-lawyer": [
     {
+      href: "/blog/average-motorcycle-accident-settlement-2026",
+      anchor: "average motorcycle accident settlements: what cases actually pay",
+    },
+    {
       href: "/blog/what-to-do-after-car-accident-legal-checklist",
       anchor: "after a crash: the legal checklist for your first steps",
     },
@@ -269,9 +273,13 @@ export default async function PracticePage({
   const p = getPractice((await params).practice);
   if (!p) notFound();
   const url = `${SITE_URL}/${p.slug}`;
-  // All attorneys in this practice area, ordered exactly like the state
-  // pages order theirs (claimed first, then A–Z) — no truncation.
-  const attorneys = await getAttorneysByPractice(p.slug);
+  // Attorneys in this practice area, ordered exactly like the state
+  // pages order theirs (claimed first, then A–Z). The rendered list is
+  // capped at 24 cards to keep these pages light (the full personal-
+  // injury list pushed the HTML past 460 KB); every attorney remains
+  // listed on their state page, linked from the "view all" block below.
+  const allAttorneys = await getAttorneysByPractice(p.slug);
+  const attorneys = allAttorneys.slice(0, 24);
 
   const initials = (name: string) =>
     name
@@ -306,6 +314,71 @@ export default async function PracticePage({
     })),
   };
 
+  const mainProse = (
+    <>
+      <h2>What a {p.title} Does</h2>
+      <ul className="check-list">
+        {p.whatTheyDo.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+
+      <h2>When You Need a {p.title}</h2>
+      <ul>
+        {p.whenYouNeed.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+
+      <h2>How Much Does a {p.title} Cost?</h2>
+      <p>{p.fees}</p>
+      {p.costGuideLink && (
+        <p>
+          <Link href={p.costGuideLink.href}>
+            <strong>{p.costGuideLink.anchor}</strong> →
+          </Link>
+        </p>
+      )}
+
+      {p.extraSections?.map((s) => (
+        <div key={s.heading}>
+          <h2>{s.heading}</h2>
+          {s.blocks.map((b, i) =>
+            b.type === "p" ? (
+              <p key={i}>{b.text}</p>
+            ) : (
+              <ul key={i}>
+                {b.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            ),
+          )}
+        </div>
+      ))}
+
+      <h2>{p.shortTitle} FAQs</h2>
+      <Faq items={p.faqs} />
+
+      {(COST_GUIDES[p.slug] ?? []).length > 0 && (
+        <>
+          <h2>{p.shortTitle} Cost &amp; Hiring Guides</h2>
+          <ul>
+            {(COST_GUIDES[p.slug] ?? []).map((g) => (
+              <li key={g.href}>
+                <Link href={g.href}>{g.anchor}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <div className="disclaimer">{DISCLAIMER}</div>
+
+      <DevCta />
+    </>
+  );
+
   return (
     <>
       <JsonLd data={breadcrumbLd} />
@@ -331,15 +404,19 @@ export default async function PracticePage({
           <div className="container">
             {/* Same attorney contacts list as the state pages: same order
                 (claimed first, then A–Z), same compact rows, everyone listed. */}
-            <div className="practice-contacts-wrap">
+            <div className="article-layout">
+              <div className="article-main prose">{mainProse}</div>
               <aside
-                className="state-contacts practice-contacts"
+                className="state-contacts practice-contacts article-side"
                 aria-label={`${p.shortTitle} attorney contacts`}
               >
                 <h2>{p.shortTitle} Attorney Contacts</h2>
                 <p className="contacts-sub">
-                  {attorneys.length}{" "}
-                  {attorneys.length === 1 ? "attorney" : "attorneys"} listed.
+                  {allAttorneys.length > attorneys.length
+                    ? `Showing ${attorneys.length} of ${allAttorneys.length} listed attorneys. `
+                    : `${attorneys.length} ${
+                        attorneys.length === 1 ? "attorney" : "attorneys"
+                      } listed. `}
                   Tap a name for the full profile.
                 </p>
                 <ul className="state-contact-list">
@@ -374,6 +451,21 @@ export default async function PracticePage({
                     </li>
                   ))}
                 </ul>
+                {allAttorneys.length > attorneys.length && (
+                  <div className="state-contacts-cta">
+                    <h3>See Every {p.shortTitle} Attorney</h3>
+                    <p>
+                      This page shows {attorneys.length} of{" "}
+                      {allAttorneys.length} listed {p.shortTitle.toLowerCase()}{" "}
+                      attorneys. Every one of them also appears on their
+                      state page — browse the full directory by state to find
+                      them all.
+                    </p>
+                    <Link href="/attorneys" className="btn btn-navy">
+                      Browse Attorneys by State →
+                    </Link>
+                  </div>
+                )}
                 <div className="state-contacts-cta">
                   <h3>Are You a {p.title}?</h3>
                   <p>
@@ -408,49 +500,7 @@ export default async function PracticePage({
 
       <section className="section">
         <div className="container prose">
-          <h2>What a {p.title} Does</h2>
-          <ul className="check-list">
-            {p.whatTheyDo.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-
-          <h2>When You Need a {p.title}</h2>
-          <ul>
-            {p.whenYouNeed.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-
-          <h2>How Much Does a {p.title} Cost?</h2>
-          <p>{p.fees}</p>
-          {p.costGuideLink && (
-            <p>
-              <Link href={p.costGuideLink.href}>
-                <strong>{p.costGuideLink.anchor}</strong> →
-              </Link>
-            </p>
-          )}
-
-          <h2>{p.shortTitle} FAQs</h2>
-          <Faq items={p.faqs} />
-
-          {(COST_GUIDES[p.slug] ?? []).length > 0 && (
-            <>
-              <h2>{p.shortTitle} Cost &amp; Hiring Guides</h2>
-              <ul>
-                {(COST_GUIDES[p.slug] ?? []).map((g) => (
-                  <li key={g.href}>
-                    <Link href={g.href}>{g.anchor}</Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          <div className="disclaimer">{DISCLAIMER}</div>
-
-          <DevCta />
+          {attorneys.length === 0 && mainProse}
 
           <h2>Find a {p.title} by State</h2>
           <p>

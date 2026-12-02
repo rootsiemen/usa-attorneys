@@ -1,7 +1,7 @@
 ---
-title: "How Much Does a Medical Malpractice Lawyer Cost in 2026? Fees, Expert Costs, and Settlement Math"
+title: "How Much Does a Medical Malpractice Lawyer Cost in 2026?"
 slug: "how-much-does-a-medical-malpractice-lawyer-cost-2026"
-description: "A medical malpractice lawyer usually costs 33% to 40% of your recovery on contingency — $0 upfront. See the fee math, state caps, and expert costs that decide what you keep."
+description: "A medical malpractice lawyer usually costs 33–40% of your recovery on contingency — $0 upfront. See the fee math, state caps, and expert costs."
 date: "2026-11-16"
 practiceArea: "personal-injury-lawyer"
 keywords:

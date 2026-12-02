@@ -4,7 +4,7 @@ import { SITE_URL, SITE_NAME, ALL_STATES, PRACTICE_AREAS } from "@/lib/data";
 import { StateSearch } from "@/components/StateSearch";
 import { DevCta } from "@/components/DevCta";
 import { JsonLd } from "@/components/JsonLd";
-import { getAllPostsMerged, formatPostDate } from "@/lib/posts";
+import { getAllPostSummariesMerged, formatPostDate } from "@/lib/posts";
 import { getAttorneyCount, getAttorneysByPractice } from "@/lib/attorneys-db";
 
 export const metadata: Metadata = {
@@ -31,20 +31,17 @@ export const metadata: Metadata = {
 
 // Refresh periodically so admin-panel articles appear in
 // "Latest from the Blog" without a redeploy.
-export const revalidate = 300;
+export const revalidate = 3600;
 
-const PRACTICE_ICONS: Record<string, string> = {
-  "personal-injury-lawyer": "🚗",
-  "divorce-attorney": "⚖️",
-  "criminal-defense-attorney": "🛡️",
-  "immigration-attorney": "🗽",
-  "bankruptcy-attorney": "📉",
-  "estate-planning-attorney": "📜",
-  "dui-attorney": "🚔",
-  "workers-compensation-attorney": "🏗️",
-  "real-estate-attorney": "🏠",
-  "business-lawyer": "💼",
-};
+function practiceLabel(slug?: string) {
+  if (!slug) return null;
+  return PRACTICE_AREAS.find((p) => p.slug === slug)?.shortTitle ?? null;
+}
+
+function stateName(slug?: string) {
+  if (!slug) return null;
+  return ALL_STATES.find((s) => s.slug === slug)?.name ?? slug;
+}
 
 function initials(name: string) {
   return name
@@ -57,11 +54,51 @@ function initials(name: string) {
 }
 
 export default async function HomePage() {
-  const latestPosts = (await getAllPostsMerged()).slice(0, 3);
-  const attorneyCount = await getAttorneyCount();
-  const featured = (await getAttorneysByPractice("personal-injury-lawyer", 6)).filter(
-    (a) => a.phone
-  );
+  // Independent reads — run them in parallel instead of three
+  // sequential Turso round trips per render.
+  const [allSummaries, attorneyCount, featuredAll] = await Promise.all([
+    getAllPostSummariesMerged(),
+    getAttorneyCount(),
+    getAttorneysByPractice("personal-injury-lawyer", 6),
+  ]);
+  const latestPosts = allSummaries.slice(0, 3);
+  const featured = featuredAll.filter((a) => a.phone);
+
+  const homeFaqs = [
+    {
+      q: "Is USA Attorneys free to use?",
+      a: "Yes. Searching the directory, viewing attorney profiles, and using the legal calculators are completely free, and attorneys can list their firm for free. You do not need an account to search or to contact an attorney.",
+    },
+    {
+      q: "How do I find a lawyer near me?",
+      a: "Choose your state or the practice area that matches your case, compare attorney profiles — firm, city, phone, website, and years licensed — then contact the attorney directly. Most visitors start from the state and practice-area pages above.",
+    },
+    {
+      q: "How much does a lawyer cost?",
+      a: "It depends on the case. Many personal injury, workers' compensation, and disability lawyers work on contingency, meaning you pay a percentage of what you win and nothing up front. Others charge flat fees or hourly rates. Our blog publishes cost guides for common case types, and the free tools above estimate settlements and fees.",
+    },
+    {
+      q: "How can I check that a lawyer is licensed?",
+      a: "Every attorney must be licensed by their state bar, and you can confirm a lawyer's standing through your state bar's official directory. The American Bar Association's website links to the licensing agency for every state.",
+    },
+    {
+      q: "Where does the attorney information on this site come from?",
+      a: "Profiles are compiled from public records, including state bar directories and firm websites. Attorneys can claim a profile to correct or expand it. A listing is information only — it is not a recommendation or endorsement of any lawyer.",
+    },
+    {
+      q: "I am an attorney. How do I get listed?",
+      a: "Listing is free. Claim your existing profile or submit your firm through the List Your Firm page, and your profile will appear on your state's and practice area's pages, where clients search.",
+    },
+  ];
+  const homeFaqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
   return (
     <>
@@ -75,47 +112,78 @@ export default async function HomePage() {
             "Directory of attorneys across all 50 US states and major practice areas.",
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: SITE_URL,
+          logo: `${SITE_URL}/icon.svg`,
+          description:
+            "Free directory of attorneys across all 50 US states and major practice areas.",
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "contact@usaattorneys.company",
+          },
+        }}
+      />
+      <JsonLd data={homeFaqLd} />
 
       {/* ============ HERO ============ */}
       <section className="hero-light">
         <div className="container">
-          <span className="eyebrow">Free U.S. Attorney Directory</span>
-          <h1>
-            Find the Right Attorney. <em>Without the Guesswork.</em>
-          </h1>
-          <p className="sub">
-            Browse qualified attorneys in all 50 states — personal injury,
-            divorce, criminal defense, immigration, and more. Free to search,
-            free to list.
-          </p>
+          <div className="hero-copy">
+            <p className="kicker">Free U.S. Attorney Directory</p>
+            <h1>
+              Find the Right Attorney. <em>Without the Guesswork.</em>
+            </h1>
+            <p className="sub">
+              Browse qualified attorneys in all 50 states — personal injury,
+              divorce, criminal defense, immigration, and more. Free to search,
+              free to list.
+            </p>
+            <div className="trust-cards">
+              <div className="trust-card">
+                <div className="t-icon">
+                  <svg width="18" height="18" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg>
+                </div>
+                <strong>Free for Everyone</strong>
+                <span>
+                  Searching is always free — and attorneys can claim a basic
+                  listing at no cost.
+                </span>
+              </div>
+              <div className="trust-card">
+                <div className="t-icon">
+                  <svg width="18" height="18" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg>
+                </div>
+                <strong>All 50 States Covered</strong>
+                <span>
+                  Licensing, courts, and procedures differ by state — start
+                  with yours.
+                </span>
+              </div>
+              <div className="trust-card">
+                <div className="t-icon">
+                  <svg width="18" height="18" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg>
+                </div>
+                <strong>No Fake Listings</strong>
+                <span>
+                  We never invent attorney profiles. Firms claim and verify
+                  their own listings.
+                </span>
+              </div>
+            </div>
+          </div>
           <div className="search-panel">
             <StateSearch />
-          </div>
-          <div className="trust-cards">
-            <div className="trust-card">
-              <div className="t-icon">✓</div>
-              <strong>Free for Everyone</strong>
-              <span>
-                Searching is always free — and attorneys can claim a basic
-                listing at no cost.
-              </span>
-            </div>
-            <div className="trust-card">
-              <div className="t-icon">⚖</div>
-              <strong>All 50 States Covered</strong>
-              <span>
-                Licensing, courts, and procedures differ by state — start
-                with yours.
-              </span>
-            </div>
-            <div className="trust-card">
-              <div className="t-icon">🛡</div>
-              <strong>No Fake Listings</strong>
-              <span>
-                We never invent attorney profiles. Firms claim and verify
-                their own listings.
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -157,24 +225,22 @@ export default async function HomePage() {
               attorney does, typical fees, and when to hire one.
             </p>
           </div>
-          <div className="practice-grid">
+          <ul className="areas">
             {PRACTICE_AREAS.map((p) => (
-              <Link key={p.slug} href={`/${p.slug}`} className="practice-card">
-                <div className="practice-icon">
-                  {PRACTICE_ICONS[p.slug] ?? "⚖️"}
-                </div>
-                <h3>{p.title}</h3>
-                <p>{p.intro.slice(0, 120)}…</p>
-                <span className="card-link">Explore →</span>
-              </Link>
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`}>
+                  <h3>{p.title}</h3>
+                  <p>{p.intro.slice(0, 120)}…</p>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* ============ FEATURED ATTORNEYS ============ */}
       {featured.length > 0 && (
-        <section className="section-light alt">
+        <section className="section-light band-sage">
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">Featured Attorneys</span>
@@ -184,30 +250,49 @@ export default async function HomePage() {
                 view the full profile.
               </p>
             </div>
-            <div className="practice-grid">
+            <ul className="attorney-rows">
               {featured.map((a) => (
-                <Link
-                  key={a.slug}
-                  href={`/attorney/${a.slug}`}
-                  className="attorney-feature"
-                >
-                  <div className="af-top">
-                    <span className="attorney-avatar">
-                      {initials(a.name)}
-                    </span>
-                    <div>
-                      <h3>{a.name}</h3>
-                      <p className="firm">
-                        {[a.city, a.state].filter(Boolean).join(", ")}
+                <li key={a.slug}>
+                  <span className="attorney-avatar" aria-hidden="true">
+                    {initials(a.name)}
+                  </span>
+                  <div className="who">
+                    <h3>
+                      <Link href={`/attorney/${a.slug}`}>{a.name}</Link>
+                    </h3>
+                    <p>
+                      {[a.city, stateName(a.state)]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
+                    {(a.firm || practiceLabel(a.practiceAreas?.[0])) && (
+                      <p>
+                        {[a.firm, practiceLabel(a.practiceAreas?.[0])]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </p>
-                    </div>
+                    )}
                   </div>
-                  {a.firm && <p className="af-meta">{a.firm}</p>}
-                  <span className="af-phone">📞 {a.phone}</span>
-                  <span className="af-cta">View Profile →</span>
-                </Link>
+                  <div className="actions">
+                    <a
+                      className="call"
+                      href={`tel:+1${a.phone.replace(/\D/g, "")}`}
+                    >
+                      <svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-phone" />
+                      </svg>
+                      {a.phone}
+                    </a>
+                    <Link
+                      className="profile-link"
+                      href={`/attorney/${a.slug}`}
+                    >
+                      View Profile →
+                    </Link>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
             <div className="center mt-2">
               <Link href="/attorneys" className="btn btn-gold">
                 Browse All Attorneys
@@ -218,7 +303,7 @@ export default async function HomePage() {
       )}
 
       {/* ============ HOW IT WORKS ============ */}
-      <section className="section-light">
+      <section className="section-light band-dark">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">How It Works</span>
@@ -251,7 +336,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============ BROWSE BY STATE ============ */}
-      <section className="section-light alt">
+      <section className="section-light">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Browse by State</span>
@@ -260,17 +345,13 @@ export default async function HomePage() {
               Attorney licensing and laws vary by state — start with yours.
             </p>
           </div>
-          <div className="center state-pills-light">
+          <ul className="states">
             {ALL_STATES.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/attorneys/${s.slug}`}
-                className="state-pill"
-              >
-                {s.name}
-              </Link>
+              <li key={s.slug}>
+                <Link href={`/attorneys/${s.slug}`}>{s.name}</Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -310,10 +391,44 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ============ ATTORNEY CTA ============ */}
+      {/* ============ FAQ ============ */}
       <section className="section-light">
         <div className="container">
-          <div className="cta-gold">
+          <div className="section-head">
+            <span className="eyebrow">Good to Know</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div className="faq-section">
+            {homeFaqs.map((f, i) => (
+              <div key={i} className="faq-item">
+                <h3>{f.q}</h3>
+                {f.q.startsWith("How can I check") ? (
+                  <p>
+                    Every attorney must be licensed by their state bar, and
+                    you can confirm a lawyer&apos;s standing through your
+                    state bar&apos;s official directory. The{" "}
+                    <a
+                      href="https://www.americanbar.org"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      American Bar Association&apos;s website
+                    </a>{" "}
+                    links to the licensing agency for every state.
+                  </p>
+                ) : (
+                  <p>{f.a}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ ATTORNEY CTA ============ */}
+      <section className="section-light cta-band band-gold">
+        <div className="container">
+          <div className="section-head">
             <span className="eyebrow">For Attorneys</span>
             <h2>Are You an Attorney?</h2>
             <p>
@@ -321,10 +436,10 @@ export default async function HomePage() {
               clients searching in your state and practice area. Takes two
               minutes — no fees, no catch.
             </p>
-            <Link href="/list-your-firm" className="btn">
-              List Your Firm — Free
-            </Link>
           </div>
+          <Link href="/list-your-firm" className="btn">
+            List Your Firm — Free
+          </Link>
         </div>
       </section>
     </>

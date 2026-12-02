@@ -50,8 +50,9 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://usaattorneys.company");
     const resetUrl = `${base}/reset-password/${token}`;
-    // Fire-and-forget — don't block the response on SMTP.
-    sendCustomerResetEmail(email, resetUrl).catch(() => {});
+    // Await the send: on Cloudflare Workers a fire-and-forget promise is
+    // killed when the response returns, so the email never leaves.
+    await sendCustomerResetEmail(email, resetUrl);
   }
 
   return NextResponse.json({ ok: true });

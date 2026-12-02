@@ -1,4 +1,5 @@
 import { getDb, isDbConfigured } from "@/lib/db";
+import { cachedShared, invalidateCache, jsonCodec } from "@/lib/cache";
 import { marked } from "marked";
 import { PRACTICE_AREAS, ALL_STATES } from "@/lib/data";
 import type { BlogPost } from "@/lib/posts";
@@ -109,7 +110,10 @@ function parseFaqs(raw: string | null | undefined): { q: string; a: string }[] {
   }
 }
 
-function rowToPost(row: DbBlogPostRow): BlogPost {
+function rowToPost(
+  row: DbBlogPostRow,
+  opts: { withHtml?: boolean } = {}
+): BlogPost {
   const areaInfo = PRACTICE_AREAS.find((p) => p.slug === row.practice_area);
   const stateInfo = row.state
     ? ALL_STATES.find((s) => s.slug === row.state)
@@ -122,7 +126,12 @@ function rowToPost(row: DbBlogPostRow): BlogPost {
     keywords = [];
   }
   const content = row.content || "";
-  const html = marked.parse(content.trim(), { async: false }) as string;
+  // List/summary callers never render `html` — skip the markdown parse
+  // (the single most expensive per-post CPU cost) for them.
+  const html =
+    opts.withHtml === false
+      ? ""
+      : (marked.parse(content.trim(), { async: false }) as string);
   const wordCount = content.split(/\s+/).filter(Boolean).length;
   return {
     slug: row.slug,
@@ -145,26 +154,68 @@ function rowToPost(row: DbBlogPostRow): BlogPost {
 const COLUMNS =
   "slug, title, description, date, practice_area, state, keywords, content, faqs, meta_title, og_image";
 
+/** Public blog reads are cached in-isolate for 10 minutes. */
+const BLOG_TTL_MS = 10 * 60 * 1000;
+const BLOG_CACHE_PREFIX = "blog:";
+
 /** All DB posts, newest first. Returns [] when the DB is not configured. */
 export async function getDbBlogPosts(): Promise<BlogPost[]> {
   if (!isDbConfigured()) return [];
-  await ensureBlogTable();
-  const res = await getDb().execute(
-    `SELECT ${COLUMNS} FROM blog_posts ORDER BY date DESC, created_at DESC`
+  return cachedShared(
+    `${BLOG_CACHE_PREFIX}posts`,
+    BLOG_TTL_MS,
+    async () => {
+      await ensureBlogTable();
+      const res = await getDb().execute(
+        `SELECT ${COLUMNS} FROM blog_posts ORDER BY date DESC, created_at DESC`
+      );
+      return (res.rows as unknown as DbBlogPostRow[]).map((r) => rowToPost(r));
+    },
+    jsonCodec<BlogPost[]>()
   );
-  return (res.rows as unknown as DbBlogPostRow[]).map(rowToPost);
+}
+
+/**
+ * All DB posts as summaries (metadata only, `html` empty). Same rows,
+ * same ordering and same readingMinutes as getDbBlogPosts, but without
+ * running marked over every article body — for list pages (blog index,
+ * homepage latest, related posts, sitemap) that never render the body.
+ */
+export async function getDbBlogPostSummaries(): Promise<BlogPost[]> {
+  if (!isDbConfigured()) return [];
+  return cachedShared(
+    `${BLOG_CACHE_PREFIX}summaries`,
+    BLOG_TTL_MS,
+    async () => {
+      await ensureBlogTable();
+      const res = await getDb().execute(
+        `SELECT ${COLUMNS} FROM blog_posts ORDER BY date DESC, created_at DESC`
+      );
+      return (res.rows as unknown as DbBlogPostRow[]).map((r) =>
+        rowToPost(r, { withHtml: false })
+      );
+    },
+    jsonCodec<BlogPost[]>()
+  );
 }
 
 /** One DB post by slug (with rendered HTML), or null. */
 export async function getDbBlogPost(slug: string): Promise<BlogPost | null> {
   if (!isDbConfigured()) return null;
-  await ensureBlogTable();
-  const res = await getDb().execute({
-    sql: `SELECT ${COLUMNS} FROM blog_posts WHERE slug = ? LIMIT 1`,
-    args: [slug],
-  });
-  if (res.rows.length === 0) return null;
-  return rowToPost(res.rows[0] as unknown as DbBlogPostRow);
+  return cachedShared(
+    `${BLOG_CACHE_PREFIX}post:${slug}`,
+    BLOG_TTL_MS,
+    async () => {
+      await ensureBlogTable();
+      const res = await getDb().execute({
+        sql: `SELECT ${COLUMNS} FROM blog_posts WHERE slug = ? LIMIT 1`,
+        args: [slug],
+      });
+      if (res.rows.length === 0) return null;
+      return rowToPost(res.rows[0] as unknown as DbBlogPostRow);
+    },
+    jsonCodec<BlogPost | null>()
+  );
 }
 
 /** One DB post's raw markdown input (for the admin editor), or null. */
@@ -204,9 +255,19 @@ export async function getDbBlogPostInput(
 /** Slugs of all DB posts (used to badge/merge in admin + public lists). */
 export async function getDbBlogSlugs(): Promise<Set<string>> {
   if (!isDbConfigured()) return new Set();
-  await ensureBlogTable();
-  const res = await getDb().execute("SELECT slug FROM blog_posts");
-  return new Set(res.rows.map((r) => String(r.slug)));
+  return cachedShared(
+    `${BLOG_CACHE_PREFIX}slugs`,
+    BLOG_TTL_MS,
+    async () => {
+      await ensureBlogTable();
+      const res = await getDb().execute("SELECT slug FROM blog_posts");
+      return new Set(res.rows.map((r) => String(r.slug)));
+    },
+    {
+      encode: (v: Set<string>) => JSON.stringify([...v]),
+      decode: (s: string) => new Set(JSON.parse(s) as string[]),
+    }
+  );
 }
 
 export async function createDbBlogPost(input: BlogPostInput): Promise<void> {
@@ -228,6 +289,7 @@ export async function createDbBlogPost(input: BlogPostInput): Promise<void> {
       input.ogImage || null,
     ],
   });
+  invalidateCache(BLOG_CACHE_PREFIX);
 }
 
 export async function updateDbBlogPost(input: BlogPostInput): Promise<boolean> {
@@ -252,6 +314,7 @@ export async function updateDbBlogPost(input: BlogPostInput): Promise<boolean> {
       input.slug,
     ],
   });
+  invalidateCache(BLOG_CACHE_PREFIX);
   return res.rowsAffected > 0;
 }
 
@@ -261,5 +324,6 @@ export async function deleteDbBlogPost(slug: string): Promise<boolean> {
     sql: "DELETE FROM blog_posts WHERE slug = ?",
     args: [slug],
   });
+  invalidateCache(BLOG_CACHE_PREFIX);
   return res.rowsAffected > 0;
 }

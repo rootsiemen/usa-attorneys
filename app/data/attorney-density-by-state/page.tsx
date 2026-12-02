@@ -14,7 +14,7 @@ import {
 const url = `${SITE_URL}/data/attorney-density-by-state`;
 
 export const metadata: Metadata = {
-  title: "Attorney Density by State: 833 Listed Attorneys Ranked",
+  title: "Attorney Density by State: Ranked List",
   description:
     "How many attorneys are listed in each state? Texas leads with 85 of 833; offshore lawyers exist in only 2 states. Directory data + 2020 Census rates per 100k.",
   alternates: { canonical: url },

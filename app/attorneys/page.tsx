@@ -9,6 +9,7 @@ import {
   getAttorneyCount,
 } from "@/lib/attorneys-db";
 import { DevCta } from "@/components/DevCta";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Find Attorneys by State — All 50 US States",
@@ -33,8 +34,28 @@ export const metadata: Metadata = {
 
 export default async function AttorneysIndexPage() {
   const attorneyCount = await getAttorneyCount();
+  const url = `${SITE_URL}/attorneys`;
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Attorneys by State", item: url },
+    ],
+  };
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Find Attorneys by State",
+    url,
+    description:
+      "Browse attorneys in all 50 US states. Select your state to find lawyers by practice area — personal injury, divorce, criminal defense, and more.",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={webPageLd} />
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">

@@ -1,5 +1,5 @@
 ---
-title: "How to Choose a Personal Injury Lawyer: 7 Questions to Ask Before You Hire"
+title: "How to Choose a Personal Injury Lawyer: 7 Questions to Ask"
 slug: "how-to-choose-personal-injury-lawyer"
 description: "The right personal injury lawyer can double your settlement — the wrong one can cost you everything. Ask these 7 questions at every consultation."
 date: "2026-10-14"

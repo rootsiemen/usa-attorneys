@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/data";
+import { SITE_URL, SITE_NAME } from "@/lib/data";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Contact Us — USA Attorneys",
@@ -25,8 +26,28 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const url = `${SITE_URL}/contact`;
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Contact", item: url },
+    ],
+  };
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Contact Us",
+    url,
+    description:
+      "Contact USA Attorneys: questions about the directory, listings, or corrections. We read every message.",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={webPageLd} />
       <section className="page-hero">
         <div className="container">
           <nav aria-label="Breadcrumb" className="breadcrumb">

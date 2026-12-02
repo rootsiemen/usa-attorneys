@@ -17,7 +17,7 @@ export function AuthButton() {
           style={{
             fontSize: 14,
             fontWeight: 600,
-            color: "var(--gold-2)",
+            color: "var(--ink)",
             maxWidth: 140,
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -32,10 +32,10 @@ export function AuthButton() {
           onClick={() => signOut({ callbackUrl: "/" })}
           style={{
             background: "transparent",
-            border: "1px solid var(--line-gold)",
-            color: "var(--ink-dark)",
-            borderRadius: 8,
-            padding: "8px 14px",
+            border: "1px solid var(--accent)",
+            color: "var(--accent)",
+            borderRadius: 999,
+            padding: "8px 16px",
             fontSize: 14,
             cursor: "pointer",
             fontFamily: "inherit",

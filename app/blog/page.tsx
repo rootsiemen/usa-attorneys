@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/data";
-import { getAllPostsMerged, formatPostDate } from "@/lib/posts";
+import { getAllPostSummariesMerged, formatPostDate } from "@/lib/posts";
 import { JsonLd } from "@/components/JsonLd";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Legal Blog: Attorney Guides & FAQs`,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogIndexPage() {
-  const posts = await getAllPostsMerged();
+  const posts = await getAllPostSummariesMerged();
   const url = `${SITE_URL}/blog`;
 
   const listLd = {
@@ -39,7 +39,10 @@ export default async function BlogIndexPage() {
     url,
     description:
       "Practical legal guides — how to choose a lawyer, what attorneys cost, and what to do when legal trouble hits.",
-    blogPost: posts.map((p) => ({
+    // Schema lists only the 20 latest posts (posts are sorted newest
+    // first) — inlining every BlogPosting bloated the page's JSON-LD.
+    // The visible grid below still renders all posts.
+    blogPost: posts.slice(0, 20).map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
       url: `${SITE_URL}/blog/${p.slug}`,
@@ -89,6 +92,17 @@ export default async function BlogIndexPage() {
             <p className="lead">
               New articles are on the way — check back soon.
             </p>
+          )}
+          {posts.length > 0 && (
+            <div className="section-head">
+              <span className="eyebrow">All Articles</span>
+              <h2>Browse All Attorney Guides</h2>
+              <p>
+                Every guide in one place — fees, timelines, and the questions
+                to ask before you hire, organized by the legal problem you are
+                facing.
+              </p>
+            </div>
           )}
           <div className="grid-3">
             {posts.map((p) => (

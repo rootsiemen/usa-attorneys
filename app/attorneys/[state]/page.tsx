@@ -38,9 +38,11 @@ export async function generateMetadata({
   }
   const countHook = count > 0 ? `${count} listed lawyers, ` : "";
   const description = `Attorneys in ${state.name}: compare ${countHook}see 2026 fees by practice area — injury, divorce, DUI & criminal defense. Free to browse.`;
-  const title = `${state.name} Attorneys: Find a Lawyer in ${state.name} — Fees & Costs (2026)`;
+  const title = `${state.name} Attorneys — Find a Lawyer, Fees & Costs`;
   return {
-    title,
+    // Absolute title: skip the layout's " | USA Attorneys" suffix so
+    // state titles stay ≤60 chars and don't truncate in search results.
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {

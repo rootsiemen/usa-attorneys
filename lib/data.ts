@@ -2484,10 +2484,17 @@ export const STATE_FAQ_SETS: ((state: string) => Faq[])[] = [
 
 export const ALL_STATES: StateInfo[] = [...STATES, ...STATES_2];
 
+export interface PracticeSection {
+  heading: string;
+  blocks: ({ type: "p"; text: string } | { type: "ul"; items: string[] })[];
+}
+
 export interface PracticeArea {
   slug: string;
   title: string;
   shortTitle: string;
+  /** Optional SERP title override (CTR pass). Falls back to `${title}: Fees & FAQs`. */
+  metaTitle?: string;
   metaDescription: string;
   /** 2-3 sentence direct definition (GEO: AI engines quote concise definitions). */
   directAnswer: string;
@@ -2497,6 +2504,10 @@ export interface PracticeArea {
   fees: string;
   /** Optional prominent link rendered right after the fees paragraph (used to point the cost section at the full blog cost guide). */
   costGuideLink?: { href: string; anchor: string };
+  /** Optional deep-dive sections rendered between the fees block and the FAQs.
+   *  Used sparingly, for practice areas with enough search demand to justify
+   *  long-form on-page content (currently only motorcycle accidents). */
+  extraSections?: PracticeSection[];
   faqs: Faq[];
 }
 
@@ -2550,8 +2561,9 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     slug: "divorce-attorney",
     title: "Divorce Attorney",
     shortTitle: "Divorce",
+    metaTitle: "Divorce Attorney: Costs, Custody & Dissolution Guide",
     metaDescription:
-      "Find a divorce attorney near you. Custody, support, property division, fees and timelines — explained plainly.",
+      "Divorce attorney near you: fees ($200–$500/hr), retainers, custody, support and dissolution timelines — explained plainly with real numbers.",
     directAnswer:
       "What does a divorce attorney do? A divorce attorney handles the legal end of a marriage — dividing property and debts, arranging child custody and support, and negotiating alimony. Even in amicable splits, a lawyer protects you from signing away rights you didn't know you had.",
     intro:
@@ -3214,8 +3226,9 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     slug: "motorcycle-accident-lawyer",
     title: "Motorcycle Accident Lawyer",
     shortTitle: "Motorcycle Accidents",
+    metaTitle: "Motorcycle Accident Lawyer: 33%–40% Fee, $0 Upfront",
     metaDescription:
-      "Hurt in a motorcycle crash? How motorcycle accident lawyers fight rider bias, handle helmet and lane-splitting issues — explained plainly.",
+      "Hurt in a motorcycle crash? Fees (33-40% contingency, no win no fee), average settlements by injury severity, helmet and lane-splitting rules — explained plainly.",
     directAnswer:
       "What does a motorcycle accident lawyer do? A motorcycle accident lawyer represents riders hurt in crashes — fighting the built-in bias that motorcyclists are reckless, proving the other driver was at fault, and navigating motorcycle-specific issues like helmet laws, lane-splitting rules, and severe injury valuations. They know that a jury's first instinct about a rider is often wrong, and they build the case to overcome it.",
     intro:
@@ -3237,7 +3250,135 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       "A loved one was killed riding and the insurer is already framing it as rider error.",
     ],
     fees:
-      "Motorcycle accident lawyers work on contingency — typically about one-third of the settlement, more if the case goes to trial, with nothing owed upfront. Because motorcycle injuries are often catastrophic, cases may involve larger expert costs (accident reconstruction, life-care planning); ask in writing whether those costs come off the top before or after the fee percentage. Most offer free consultations and will review your insurance stack at no charge.",
+      "Motorcycle accident lawyers almost always work on contingency: you pay nothing upfront, and the lawyer takes a percentage of what they recover for you. The standard percentage is one-third (33%) of the settlement if the case resolves before a lawsuit is filed, rising to around 40% if the case goes into litigation or to trial. If the lawyer does not settle or win your case, you owe no attorney's fee — that is the no-win-no-fee arrangement, and it is why consultations are free. Keep two things separate: the fee itself, and case costs — filing fees, records, reconstruction, expert witnesses — which the firm advances and which are usually repaid out of the settlement. Ask one question before signing: are costs deducted before or after the fee percentage is calculated? The worked example below shows why it matters. Get the percentage, the litigation increase, and the cost treatment in writing.",
+    costGuideLink: {
+      href: "/blog/how-much-does-a-motorcycle-accident-lawyer-cost-2026",
+      anchor: "how much does a motorcycle accident lawyer cost? the full fee guide",
+    },
+    extraSections: [
+      {
+        heading: "Worked Example: What You Keep From a $60,000 Settlement",
+        blocks: [
+          {
+            type: "p",
+            text: "Say your case settles for $60,000 — a common range for a fracture that needed surgery. The lawyer's fee is 33%, case costs total $2,400 (medical records, filing, an expert review), and no medical liens remain. What lands in your pocket depends on one line in the fee agreement:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Costs deducted after the fee: $60,000 − $19,800 fee (33%) − $2,400 costs = $37,800 to you.",
+              "Costs deducted before the fee: ($60,000 − $2,400) × 33% = $19,008 fee, leaving $38,592 — $792 more, from a single sentence in the contract.",
+              "At a 40% trial fee, the fee alone would be $24,000 — good lawyers settle cases that should settle and litigate only when the insurer's offer leaves no better option.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Health-insurance liens are separate: what your insurer paid for crash treatment often must be repaid from the settlement. Before accepting any offer, get a written settlement statement — gross recovery, fee, costs, liens, and your net.",
+          },
+        ],
+      },
+      {
+        heading: "Average Motorcycle Accident Settlements by Injury Severity",
+        blocks: [
+          {
+            type: "p",
+            text: "No official average decides your case, but motorcycle settlements cluster into recognizable bands by injury severity. Treat these as orientation, not a quote: fault clarity and the insurance actually available move a case within — or out of — its band.",
+          },
+          {
+            type: "ul",
+            items: [
+              "Minor injuries — road rash, sprains, bruising, an ER visit and a few weeks of recovery: roughly $10,000–$30,000. These cases turn on complete medical documentation; treatment gaps shrink them fast.",
+              "Moderate injuries — fractures needing surgery, torn ligaments, months off work, permanent scarring: roughly $30,000–$100,000, and higher where recovery is incomplete or a second surgery follows.",
+              "Severe and catastrophic injuries — traumatic brain injury, spinal cord damage, amputation, permanent disability: $100,000 to well over $1,000,000 when coverage exists, because lifetime care and lost earning capacity dominate the math.",
+              "Fatal crashes: wrongful-death recoveries vary widest of all, driven by the rider's age, earnings, and dependents — always evaluated case by case.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Two caps matter more than any average. First, policy limits: a $25,000 minimum policy cannot pay a $200,000 claim, which is why your own underinsured-motorist coverage so often decides the outcome. Second, comparative fault: your share of blame reduces the award by the same percentage in most states, and in 50%/51% bar-rule states, being found mostly at fault ends the claim.",
+          },
+        ],
+      },
+      {
+        heading: "What to Do Right After a Motorcycle Crash",
+        blocks: [
+          {
+            type: "p",
+            text: "The first hours decide how much evidence your claim will ever have. Work through these steps in order — several of them cannot be redone later.",
+          },
+          {
+            type: "ul",
+            items: [
+              "Get safe and call 911. Move out of traffic only if you can do so safely, and make sure a police report is filed — it anchors the claim.",
+              "Get medical care the same day, even if you feel fine. Adrenaline masks fractures and internal bleeding, and a gap in treatment is the insurer's favorite argument.",
+              "Photograph and video everything: the scene, both vehicles, your injuries, road conditions, skid marks, and the other driver's plate, license, and insurance card.",
+              "Collect witness names and phone numbers yourself. Bystanders disperse fast, and neutral witnesses are the strongest antidote to rider bias.",
+              "Preserve your helmet, jacket, gloves, and boots exactly as they are — do not wash or repair them. Abrasion and damage patterns are physical evidence of impact direction and force.",
+              "Do not let the bike be repaired or signed over as a total loss until a lawyer has documented it. The motorcycle itself is evidence.",
+              "Decline recorded statements to the other driver's insurer, and do not accept a quick settlement check — early offers arrive before injuries are fully diagnosed, and signing one usually ends the whole claim.",
+              "Know your deadline: most injury claims must be filed within two to three years; crashes involving a government vehicle or road defect can carry notice deadlines of just a few months.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Common Causes of Motorcycle Crashes — and the Bias Every Rider Faces",
+        blocks: [
+          {
+            type: "p",
+            text: "Most motorcycle crashes are not caused by the rider: crash data shows the same pattern year after year — a driver who never saw the motorcycle violates its right of way. The scenarios below account for most serious claims:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Left turns across the rider's path — the single most common fatal scenario: a driver turns in front of an oncoming motorcycle at an intersection.",
+              "Lane changes and merges into the rider's space, especially on highways, where the bike sits in the driver's blind spot.",
+              "Dooring — a parked driver or passenger opening a door into a rider's path in city traffic.",
+              "Rear-end collisions at lights and in stopped traffic, where a distracted driver fails to register the smaller vehicle ahead.",
+              "Road hazards that are trivial for cars but dangerous for bikes: gravel, potholes, uneven lane edges, oil slicks, and unmarked construction.",
+              "Impaired, distracted, and speeding drivers — a factor in a large share of night and weekend crashes.",
+            ],
+          },
+          {
+            type: "p",
+            text: "On top of this sits the bias problem: adjusters and jurors often assume the motorcyclist was speeding or showing off. Lawyers counter it with evidence, not argument — accident reconstruction that fixes speeds and positions, helmet-camera footage, the bike's damage pattern, early witness statements, and the rider's training and gear record. The goal is to make the case about the driver's choices, which is where the facts usually point.",
+          },
+        ],
+      },
+      {
+        heading: "Helmet Laws and Lane Splitting: Rules That Follow Your Case",
+        blocks: [
+          {
+            type: "p",
+            text: "Helmet law is state law, and it varies more than riders expect. About 18 states and Washington, DC require a helmet for every rider; most other states require one only for younger riders (typically under 18 or 21) or riders without specified insurance; Illinois, Iowa, and New Hampshire have no helmet requirement at all. If you were not wearing one, expect the insurer to argue a helmet would have reduced your head injuries — but that argument is injury-specific: a helmet changes nothing about a broken leg or a crushed pelvis, and your lawyer should hold them to it.",
+          },
+          {
+            type: "p",
+            text: "Lane splitting — riding between lanes of slow or stopped traffic — is fully legal only in California. A handful of states (Utah, Montana, Arizona, Colorado, and Minnesota) now allow limited lane filtering under strict speed and traffic conditions. Everywhere else, splitting is treated as an illegal lane change, so if you were splitting when the crash happened, expect the insurer to assign you a share of fault. The law at your crash location applies, not the law where you live.",
+          },
+        ],
+      },
+      {
+        heading: "How to Choose a Motorcycle Accident Lawyer",
+        blocks: [
+          {
+            type: "p",
+            text: "Most injury lawyers will take a motorcycle case; fewer understand one. Use this checklist in the free consultation:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Ask how many motorcycle cases — not car cases — they have handled, and what the outcomes were.",
+              "Confirm trial experience. Insurers price settlements by whether they believe the lawyer will actually go to court.",
+              "Get the fee in writing: the percentage, whether it rises if suit is filed, and whether case costs come out before or after the fee.",
+              "Ask which experts they use — reconstructionists, life-care planners, economists — because severe-injury cases are won on expert evidence.",
+              "Check that they understand motorcycle insurance stacking: the at-fault policy, your UM/UIM on both bike and auto policies, and any umbrella coverage.",
+              "Treat pressure to sign immediately, guaranteed outcomes, or fees demanded upfront as disqualifiers. A legitimate contingency practice charges nothing to start.",
+            ],
+          },
+        ],
+      },
+    ],
     faqs: [
       {
         q: "Will not wearing a helmet ruin my motorcycle accident case?",
@@ -3258,6 +3399,26 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       {
         q: "What should I do right after a motorcycle crash?",
         a: "Get medical care immediately — adrenaline masks serious injuries and gaps in treatment hurt claims. Preserve your helmet and gear exactly as they are; damage patterns are evidence. Photograph everything, get witness contacts, and do not give a recorded statement to the other driver's insurer. Then call a lawyer before your bike is repaired or declared a total loss, because the bike itself is evidence.",
+      },
+      {
+        q: "How much does a motorcycle accident lawyer cost?",
+        a: "Almost always a contingency fee — no upfront payment and no hourly bills. Expect about one-third (33%) of the recovery if the case settles before a lawsuit is filed, rising to roughly 40% if it goes into litigation or trial. If there is no recovery, you owe no attorney's fee. Case costs (filing fees, records, experts) are separate and normally repaid from the settlement. Consultations are free.",
+      },
+      {
+        q: "Can I still recover if I was partly at fault for the crash?",
+        a: "Usually, yes. Most states use comparative negligence: your compensation is reduced by your percentage of fault, so a rider found 20% at fault still recovers 80%. Some states apply a bar rule — no recovery at 50% or 51% fault — and a few, including Maryland and Virginia, still use strict contributory negligence, where any fault can block recovery. Because fault percentages are negotiated rather than measured, the evidence work that counters rider bias matters most here.",
+      },
+      {
+        q: "What if the driver who hit me has no insurance, or not enough?",
+        a: "Your own uninsured/underinsured motorist (UM/UIM) coverage steps in — and many riders carry more of it than they realize, stacked across their motorcycle and auto policies. A lawyer inventories every applicable policy, including umbrella coverage and any third-party claim for a road defect or defective part. Never assume the at-fault driver's policy is the only money available.",
+      },
+      {
+        q: "How long does a motorcycle accident case take?",
+        a: "A straightforward case with clear fault and finished treatment can settle within a few months; a severe-injury case that needs litigation commonly takes one to two years. Do not settle before reaching maximum medical improvement — that prices injuries that may still worsen. A lawyer pushing a fast settlement in the first month is usually serving the fee, not the claim.",
+      },
+      {
+        q: "How long do I have to file a motorcycle accident claim?",
+        a: "In most states you have two to three years from the crash date to file a personal injury lawsuit, but the range runs from one year in a few states to six in others — and claims against a government entity, such as a city bus or a state-maintained road, can require formal notice within 90 to 180 days. Missing the deadline usually ends the claim, however strong it is.",
       },
     ],
   },

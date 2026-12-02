@@ -38,15 +38,9 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  // Blog article pages read markdown files at runtime (ISR revalidation
-  // calls getPostMerged -> fs). Next's file tracer cannot follow the
-  // dynamic process.cwd()-based path, so without this the serverless
-  // function ships without content/posts and /blog/[slug] pages can 404
-  // after revalidation. (Next 16: top-level key, not experimental.)
-  outputFileTracingIncludes: {
-    "/blog/[slug]": ["./content/posts/**/*"],
-    "/blog": ["./content/posts/**/*"],
-  },
+  // Blog markdown is bundled into the JS at build time
+  // (lib/posts-index.generated.ts, generated from content/posts), so no
+  // outputFileTracingIncludes is needed for runtime fs reads anymore.
   async headers() {
     return [
       {

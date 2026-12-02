@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/data";
+import { SITE_URL, SITE_NAME } from "@/lib/data";
 import { ListingForm } from "@/components/ListingForm";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "List Your Firm — Free Attorney Listing",
@@ -25,8 +26,28 @@ export const metadata: Metadata = {
 };
 
 export default function ListYourFirmPage() {
+  const url = `${SITE_URL}/list-your-firm`;
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "List Your Firm", item: url },
+    ],
+  };
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "List Your Firm",
+    url,
+    description:
+      "Attorneys: claim your free listing on USA Attorneys and get found by clients in your state and practice area.",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={webPageLd} />
       <section className="page-hero">
         <div className="container">
           <nav aria-label="Breadcrumb" className="breadcrumb">

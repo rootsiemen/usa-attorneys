@@ -11,10 +11,13 @@ import {
 import {
   getAttorney,
   getAllAttorneySlugs,
+  getAttorneysByState,
 } from "@/lib/attorneys-db";
+import type { Attorney } from "@/lib/data";
 import { DevCta } from "@/components/DevCta";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/Reviews";
+import { Faq } from "@/components/Faq";
 
 export async function generateStaticParams() {
   const slugs = await getAllAttorneySlugs();
@@ -30,12 +33,26 @@ export async function generateMetadata({
   if (!attorney) return {};
   const url = `${SITE_URL}/attorney/${attorney.slug}`;
   const state = getState(attorney.state);
-  // Keep title <= 60 chars, description 120-160 chars (Ahrefs flags otherwise)
+  // Keep the rendered title <= 60 chars (the layout template appends
+  // " | USA Attorneys"), description 120-160 chars — Ahrefs flags
+  // otherwise. Length-aware: prefer name + firm + city, drop the firm
+  // when that overflows, and drop the brand suffix as a last resort
+  // (an { absolute } title bypasses the layout template).
+  const suffix = ` | ${SITE_NAME}`;
+  const withFirm = attorney.firm
+    ? `${attorney.name} — ${attorney.firm} (${attorney.city})`
+    : null;
+  const noFirm = `${attorney.name} (${attorney.city})`;
+  const title: Metadata["title"] =
+    withFirm && (withFirm + suffix).length <= 60
+      ? withFirm
+      : (noFirm + suffix).length <= 60
+        ? noFirm
+        : { absolute: noFirm.length <= 60 ? noFirm : attorney.name };
   const shortFirm = attorney.firm.length > 28 ? attorney.firm.slice(0, 26).trimEnd() + "…" : attorney.firm;
-  const title = `${attorney.name} — ${shortFirm} (${attorney.city})`;
   const description = `${attorney.name}, ${shortFirm} in ${attorney.city}, ${state?.name ?? ""}. Phone, practice areas & profile. Free attorney directory — claim this listing.`.slice(0, 158);
   return {
-    title: title.length > 60 ? title.slice(0, 59).trimEnd() + "…" : title,
+    title,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -78,6 +95,94 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
   const areas = attorney.practiceAreas
     .map((s) => getPractice(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const primaryArea = areas[0];
+
+  // Same-state attorneys for the "more attorneys" links: same city
+  // first, then a sample from other cities in the state. Both windows
+  // rotate with this profile's position in the state ordering instead
+  // of always taking the first 6: the old first-6 slices linked the
+  // same handful of profiles from every page and left the rest with
+  // their state page as their only incoming internal link. Each
+  // profile now links the 6 profiles that follow it (wrap-around), so
+  // every profile is in turn linked from its neighbours' pages.
+  const stateAttorneys = state
+    ? await getAttorneysByState(attorney.state)
+    : [];
+  const rotateWindow = <T,>(list: T[], start: number, n: number): T[] => {
+    if (list.length <= n) return list;
+    const s = ((start % list.length) + list.length) % list.length;
+    return Array.from(
+      { length: n },
+      (_, i) => list[(s + i) % list.length]
+    );
+  };
+  const stateIdx = Math.max(
+    0,
+    stateAttorneys.findIndex((a) => a.slug === attorney.slug)
+  );
+  const cityPeers = stateAttorneys.filter((a) => a.city === attorney.city);
+  const cityIdx = Math.max(
+    0,
+    cityPeers.findIndex((a) => a.slug === attorney.slug)
+  );
+  const sameCity = rotateWindow(
+    cityPeers.filter((a) => a.slug !== attorney.slug),
+    cityIdx,
+    6
+  );
+  const otherCities = rotateWindow(
+    stateAttorneys.filter((a) => a.city !== attorney.city),
+    stateIdx,
+    6
+  );
+
+  // Profile FAQ — answers use only this profile's own public-record
+  // data plus the practice area's generic fee guidance. Nothing here
+  // invents facts about the individual attorney.
+  const faqItems = [
+    {
+      q: `How much does it cost to hire ${attorney.name}?`,
+      a: primaryArea
+        ? `${primaryArea.fees} Those are typical arrangements for ${primaryArea.shortTitle.toLowerCase()} cases${
+            state ? ` in ${state.name}` : ""
+          } — ${attorney.name}'s own rates are not published on this page, so ask for the fee agreement in writing at your first consultation.`
+        : `Fees depend on the type and complexity of your case, and ${attorney.name}'s rates are not published on this page. Ask for the fee agreement in writing at your first consultation so you know exactly what you will be charged.`,
+    },
+    {
+      q: `How do I contact ${attorney.name}?`,
+      a: attorney.phone
+        ? `Call ${attorney.firm} at ${attorney.phone}.${
+            attorney.address
+              ? ` The office address on file is ${attorney.address}.`
+              : ""
+          }${
+            attorney.website
+              ? " You can also reach the firm through its website, linked above."
+              : ""
+          }`
+        : `No public phone number is listed for ${attorney.name} yet.${
+            attorney.website
+              ? " You can reach the firm through its website, linked above."
+              : " If you are the attorney, claim this profile free to add contact details."
+          }`,
+    },
+    {
+      q: `Is ${attorney.name}'s profile verified?`,
+      a: attorney.claimed
+        ? `Yes — ${attorney.name} has claimed this profile, so the firm can update its details and respond to reviews.`
+        : `This is an unclaimed profile. The details come from public records and have not been verified by ${attorney.name} yet, so confirm anything important directly with the firm before relying on it.`,
+    },
+  ];
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -114,7 +219,9 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
     "@type": "Attorney",
     name: attorney.name,
     url,
-    telephone: attorney.phone,
+    // Omit telephone entirely when the profile has no phone on file —
+    // an empty string is a structured-data validation error.
+    ...(attorney.phone ? { telephone: attorney.phone } : {}),
     ...(attorney.address
       ? {
           address: {
@@ -133,6 +240,7 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={attorneyLd} />
+      <JsonLd data={faqLd} />
       <section className="page-hero">
         <div className="container">
           <nav aria-label="Breadcrumb" className="breadcrumb">
@@ -166,20 +274,8 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
           >
             <div
               aria-hidden="true"
-              style={{
-                width: 88,
-                height: 88,
-                borderRadius: "50%",
-                background: "var(--navy)",
-                color: "#fff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 32,
-                fontFamily: "serif",
-                fontWeight: 700,
-                flexShrink: 0,
-              }}
+              className="attorney-avatar"
+              style={{ width: 88, height: 88, fontSize: 32 }}
             >
               {initials(attorney.name)}
             </div>
@@ -272,8 +368,76 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
             </>
           )}
 
+          {primaryArea && (
+            <>
+              <h2>Fees &amp; What to Expect</h2>
+              <p>{primaryArea.fees}</p>
+              <p>
+                When you first speak with {attorney.firm || "the firm"}, ask
+                three things: how the fee is calculated, which case costs
+                (filing fees, expert witnesses, records) you may owe on top
+                of it, and whether the first consultation is free — many{" "}
+                {primaryArea.shortTitle.toLowerCase()} attorneys offer one.
+                Get every answer in writing before you sign. Fees and
+                timelines always depend on the facts of your case and on{" "}
+                {state ? `${state.name}'s` : "your state's"} rules, so treat
+                any number quoted before a full case review as an estimate,
+                not a promise.
+              </p>
+              {primaryArea.costGuideLink && (
+                <p>
+                  For the full breakdown, read our guide:{" "}
+                  <Link href={primaryArea.costGuideLink.href}>
+                    {primaryArea.costGuideLink.anchor}
+                  </Link>
+                  .
+                </p>
+              )}
+            </>
+          )}
+
+          <h2>Frequently Asked Questions</h2>
+          <Faq items={faqItems} />
+
           <h2>Client Reviews</h2>
           <Reviews slug={attorney.slug} attorneyName={attorney.name} />
+
+          {state && (sameCity.length > 0 || otherCities.length > 0) && (
+            <>
+              <h2>More Attorneys in {state.name}</h2>
+              {sameCity.length > 0 && (
+                <>
+                  <h3>In {attorney.city}</h3>
+                  <ul>
+                    {sameCity.map((a) => (
+                      <li key={a.slug}>
+                        <Link href={`/attorney/${a.slug}`}>{a.name}</Link>
+                        {a.firm ? ` — ${a.firm}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {otherCities.length > 0 && (
+                <>
+                  <h3>In other {state.name} cities</h3>
+                  <ul>
+                    {otherCities.map((a) => (
+                      <li key={a.slug}>
+                        <Link href={`/attorney/${a.slug}`}>{a.name}</Link> —{" "}
+                        {a.city}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p>
+                <Link href={`/attorneys/${state.slug}`}>
+                  See all {state.name} attorneys →
+                </Link>
+              </p>
+            </>
+          )}
 
           <div className="disclaimer">{DISCLAIMER}</div>
           <DevCta />

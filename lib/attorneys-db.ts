@@ -6,7 +6,11 @@
  * import static data from "@/lib/data" only.
  */
 import { getDb, type DbAttorney } from "./db";
+import { cachedShared, jsonCodec } from "./cache";
 import type { Attorney } from "./data";
+
+/** Public attorney reads are cached in-isolate for 10 minutes. */
+const TTL_MS = 10 * 60 * 1000;
 
 function rowToAttorney(r: DbAttorney): Attorney {
   let practiceAreas: string[] = [];
@@ -34,38 +38,58 @@ function rowToAttorney(r: DbAttorney): Attorney {
 export async function getAttorneysByState(
   stateSlug: string
 ): Promise<Attorney[]> {
-  const db = getDb();
-  const res = await db.execute({
-    sql: "SELECT * FROM attorneys WHERE state = ? ORDER BY claimed DESC, name ASC",
-    args: [stateSlug],
-  });
-  return res.rows.map((r) => rowToAttorney(r as unknown as DbAttorney));
+  return cachedShared(`attorneys:state:${stateSlug}`, TTL_MS, async () => {
+    const db = getDb();
+    const res = await db.execute({
+      sql: "SELECT * FROM attorneys WHERE state = ? ORDER BY claimed DESC, name ASC",
+      args: [stateSlug],
+    });
+    return res.rows.map((r) => rowToAttorney(r as unknown as DbAttorney));
+  }, jsonCodec<Attorney[]>());
 }
 
 export async function getAttorney(
   slug: string
 ): Promise<Attorney | undefined> {
-  const db = getDb();
-  const res = await db.execute({
-    sql: "SELECT * FROM attorneys WHERE slug = ? LIMIT 1",
-    args: [slug],
-  });
-  if (res.rows.length === 0) return undefined;
-  return rowToAttorney(res.rows[0] as unknown as DbAttorney);
+  return cachedShared(
+    `attorneys:one:${slug}`,
+    TTL_MS,
+    async () => {
+      const db = getDb();
+      const res = await db.execute({
+        sql: "SELECT * FROM attorneys WHERE slug = ? LIMIT 1",
+        args: [slug],
+      });
+      if (res.rows.length === 0) return undefined;
+      return rowToAttorney(res.rows[0] as unknown as DbAttorney);
+    },
+    // undefined (not found) is stored as JSON null at tier 2.
+    {
+      encode: (v) => JSON.stringify(v ?? null),
+      decode: (s) => {
+        const parsed = JSON.parse(s) as Attorney | null;
+        return parsed === null ? undefined : parsed;
+      },
+    }
+  );
 }
 
 /** All attorney slugs — for generateStaticParams. */
 export async function getAllAttorneySlugs(): Promise<string[]> {
-  const db = getDb();
-  const res = await db.execute("SELECT slug FROM attorneys ORDER BY slug ASC");
-  return res.rows.map((r) => String(r.slug));
+  return cachedShared("attorneys:slugs", TTL_MS, async () => {
+    const db = getDb();
+    const res = await db.execute("SELECT slug FROM attorneys ORDER BY slug ASC");
+    return res.rows.map((r) => String(r.slug));
+  }, jsonCodec<string[]>());
 }
 
 /** Total attorney count — for index pages. */
 export async function getAttorneyCount(): Promise<number> {
-  const db = getDb();
-  const res = await db.execute("SELECT COUNT(*) AS n FROM attorneys");
-  return Number(res.rows[0]?.n ?? 0);
+  return cachedShared("attorneys:count", TTL_MS, async () => {
+    const db = getDb();
+    const res = await db.execute("SELECT COUNT(*) AS n FROM attorneys");
+    return Number(res.rows[0]?.n ?? 0);
+  }, jsonCodec<number>());
 }
 
 /**
@@ -82,14 +106,21 @@ export async function getAttorneysByPractice(
   practiceSlug: string,
   limit?: number
 ): Promise<Attorney[]> {
-  const db = getDb();
-  const res = await db.execute({
-    sql: `SELECT a.* FROM attorneys a, json_each(a.practice_areas) j
+  return cachedShared(
+    `attorneys:practice:${practiceSlug}:${limit ?? "all"}`,
+    TTL_MS,
+    async () => {
+      const db = getDb();
+      const res = await db.execute({
+        sql: `SELECT a.* FROM attorneys a, json_each(a.practice_areas) j
           WHERE j.value = ? ORDER BY a.claimed DESC, a.name ASC${
             limit !== undefined ? " LIMIT ?" : ""
           }`,
-    args:
-      limit !== undefined ? [practiceSlug, limit] : [practiceSlug],
-  });
-  return res.rows.map((r) => rowToAttorney(r as unknown as DbAttorney));
+        args:
+          limit !== undefined ? [practiceSlug, limit] : [practiceSlug],
+      });
+      return res.rows.map((r) => rowToAttorney(r as unknown as DbAttorney));
+    },
+    jsonCodec<Attorney[]>()
+  );
 }

@@ -1,18 +1,54 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/data";
+import { SITE_URL, SITE_NAME } from "@/lib/data";
 import { DevCta } from "@/components/DevCta";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About Us — USA Attorneys",
   description:
     "About USA Attorneys: a free directory helping Americans find qualified attorneys in all 50 states and major practice areas.",
   alternates: { canonical: `${SITE_URL}/about` },
+  openGraph: {
+    title: "About Us | USA Attorneys",
+    description:
+      "About USA Attorneys: a free directory helping Americans find qualified attorneys in all 50 states and major practice areas.",
+    url: `${SITE_URL}/about`,
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "USA Attorneys",
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {
+  const url = `${SITE_URL}/about`;
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "About", item: url },
+    ],
+  };
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "About Us",
+    url,
+    description:
+      "About USA Attorneys: a free directory helping Americans find qualified attorneys in all 50 states and major practice areas.",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={webPageLd} />
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">

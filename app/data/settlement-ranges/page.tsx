@@ -4,13 +4,15 @@ import { SITE_URL, SITE_NAME, DISCLAIMER, type Faq as FaqType } from "@/lib/data
 import { JsonLd } from "@/components/JsonLd";
 import { Faq } from "@/components/Faq";
 import { TOOL_DISCLAIMER } from "@/lib/tools";
+import { capDescription } from "@/lib/seo";
 
 const url = `${SITE_URL}/data/settlement-ranges`;
 
 export const metadata: Metadata = {
-  title: "Settlement Ranges by Case Type: Worked Examples",
-  description:
-    "What is a case with $25,000 in medical bills worth? Worked settlement ranges from the multiplier method — car accidents, slip & fall, med-mal, workers' comp, wrongful death.",
+  title: "Settlement Ranges by Case Type",
+  description: capDescription(
+    "What is a case with $25,000 in medical bills worth? Worked settlement ranges from the multiplier method — car accidents, slip & fall, med-mal, workers' comp, wrongful death."
+  ),
   alternates: { canonical: url },
   openGraph: {
     title: `Settlement Ranges by Case Type | ${SITE_NAME}`,

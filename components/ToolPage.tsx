@@ -103,14 +103,14 @@ export function ToolPage({
 
       <section className="section">
         <div className="container">
-          <div className="disclaimer" style={{ maxWidth: 640, margin: "0 auto 22px" }}>
-            <strong>Estimate only — this is not legal advice.</strong>{" "}
-            {TOOL_DISCLAIMER}
-          </div>
+          <div className="tool-layout">
+            <div className="tool-main">
+              <div className="disclaimer" style={{ margin: "0 0 22px" }}>
+                <strong>Estimate only — this is not legal advice.</strong>{" "}
+                {TOOL_DISCLAIMER}
+              </div>
 
-          {calculator}
-
-          <div className="prose" style={{ marginTop: 48 }}>
+              <div className="prose">
             {howItWorks}
 
             <h2>{tool.name} FAQs</h2>
@@ -150,6 +150,9 @@ export function ToolPage({
             )}
 
             <div className="disclaimer">{DISCLAIMER}</div>
+              </div>
+            </div>
+            <div className="tool-side">{calculator}</div>
           </div>
 
           <div className="container prose">
