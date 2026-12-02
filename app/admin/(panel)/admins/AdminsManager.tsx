@@ -74,7 +74,7 @@ export function AdminsManager({
       </p>
 
       {msg && (
-        <p style={{ color: msg.ok ? "var(--gold-2)" : "#fb7185", fontWeight: 600, margin: "0 0 16px" }}>
+        <p style={{ color: msg.ok ? "var(--green)" : "#b3261e", fontWeight: 600, margin: "0 0 16px" }}>
           {msg.text}
         </p>
       )}

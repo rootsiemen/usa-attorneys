@@ -87,7 +87,7 @@ export default async function DashboardPage() {
         data.pending.map((r) => (
           <div key={String(r.id)} className="admin-card">
             <p>
-              <strong style={{ color: "var(--gold-2)" }}>{"★".repeat(Number(r.rating))}</strong>{" "}
+              <strong style={{ color: "#a8861c" }}>{"★".repeat(Number(r.rating))}</strong>{" "}
               by <strong>{String(r.reviewer_name)}</strong> on{" "}
               <strong>{String(r.attorney_name ?? "—")}</strong>
             </p>
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
       ) : (
         <p className="admin-empty">
           {data.pendingClaims} claim request{data.pendingClaims === 1 ? "" : "s"} waiting —{" "}
-          <Link href="/admin/claims" style={{ color: "var(--gold-2)" }}>review now →</Link>
+          <Link href="/admin/claims" style={{ color: "#a8861c" }}>review now →</Link>
         </p>
       )}
 
@@ -130,7 +130,7 @@ export default async function DashboardPage() {
         ))
       )}
 
-      <h2 style={{ fontFamily: "var(--serif)", fontSize: 24, color: "#fff", margin: "34px 0 14px" }}>
+      <h2 style={{ fontFamily: "var(--serif)", fontSize: 24, color: "var(--green)", margin: "34px 0 14px" }}>
         Quick actions
       </h2>
       <div className="admin-btn-row">

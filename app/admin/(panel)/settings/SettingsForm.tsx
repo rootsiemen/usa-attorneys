@@ -43,7 +43,7 @@ export function SettingsForm() {
       <p className="page-sub">Site administration settings.</p>
 
       <div className="admin-card" style={{ maxWidth: 560 }}>
-        <h2 style={{ fontFamily: "var(--serif)", color: "#fff", fontSize: 20, margin: "0 0 4px" }}>
+        <h2 style={{ fontFamily: "var(--serif)", color: "var(--green)", fontSize: 20, margin: "0 0 4px" }}>
           Change Admin Password
         </h2>
         <form onSubmit={submit}>
@@ -54,7 +54,7 @@ export function SettingsForm() {
           <label className="admin-label">Confirm new password</label>
           <input type="password" className="admin-input" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={10} autoComplete="new-password" />
           {msg && (
-            <p style={{ color: msg.ok ? "var(--gold-2)" : "#fb7185", fontWeight: 600, margin: "14px 0 0" }}>
+            <p style={{ color: msg.ok ? "var(--green)" : "#b3261e", fontWeight: 600, margin: "14px 0 0" }}>
               {msg.text}
             </p>
           )}
@@ -67,7 +67,7 @@ export function SettingsForm() {
       </div>
 
       <div className="admin-card" style={{ maxWidth: 560 }}>
-        <h2 style={{ fontFamily: "var(--serif)", color: "#fff", fontSize: 20, margin: "0 0 4px" }}>
+        <h2 style={{ fontFamily: "var(--serif)", color: "var(--green)", fontSize: 20, margin: "0 0 4px" }}>
           Site
         </h2>
         <p className="muted">Domain: usaattorneys.company</p>

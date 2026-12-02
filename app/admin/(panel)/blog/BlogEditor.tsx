@@ -308,7 +308,7 @@ export default function BlogEditor({
         </div>
       </div>
       {msg && (
-        <p style={{ color: "#e88", margin: "12px 0 0" }}>{msg}</p>
+        <p style={{ color: "#b3261e", margin: "12px 0 0" }}>{msg}</p>
       )}
       <div className="admin-btn-row" style={{ marginTop: 18 }}>
         <button className="admin-btn solid" onClick={save} disabled={saving}>

@@ -148,7 +148,7 @@ export function AttorneysManager() {
       <h1 className="page-title">Attorneys</h1>
       <p className="page-sub">Search, edit, add or remove attorney listings.</p>
 
-      {msg && <p className="admin-empty" style={{ color: "var(--gold-2)" }}>{msg}</p>}
+      {msg && <p className="admin-empty" style={{ color: "#a8861c" }}>{msg}</p>}
 
       <div className="admin-btn-row" style={{ marginBottom: 20 }}>
         <button className="admin-btn solid" onClick={() => { setAdding(true); setForm(EMPTY); setMsg(null); }}>
@@ -234,7 +234,7 @@ export function AttorneysManager() {
             {field("website", "Website")}
             {field("address", "Address")}
             {!adding && (
-              <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14, fontSize: 15, color: "#d6dcea" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14, fontSize: 15, color: "var(--ink)" }}>
                 <input type="checkbox" checked={editClaimed} onChange={(e) => setEditClaimed(e.target.checked)} />
                 Claimed profile
               </label>

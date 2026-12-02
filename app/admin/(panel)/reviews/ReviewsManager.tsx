@@ -49,7 +49,7 @@ export function ReviewsManager() {
         reviews.map((r) => (
           <div key={r.id} className="admin-card">
             <p>
-              <strong style={{ color: "var(--gold-2)" }}>{"★".repeat(r.rating)}</strong>{" "}
+              <strong style={{ color: "#a8861c" }}>{"★".repeat(r.rating)}</strong>{" "}
               by <strong>{r.reviewer_name}</strong> on{" "}
               <strong>{r.attorney_name || r.attorney_slug}</strong>
             </p>
