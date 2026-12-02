@@ -3,11 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 /**
  * Edge-cache headers for public content.
  *
- * The Worker origin is slow (multi-second TTFB when every request
- * re-renders and re-queries the database), so public HTML is marked
- * cacheable at the edge: Cloudflare serves the cached copy and only
- * re-checks with the origin once an hour, serving stale content while
- * it revalidates. Auth, admin, API and claim flows are never cached,
+ * Public HTML is marked cacheable at the edge: the CDN serves the
+ * cached copy and only re-checks with the origin once an hour, serving
+ * stale content while it revalidates. Auth, admin, API and claim flows are never cached,
  * and neither are responses for signed-in users (session cookie
  * present) — public page HTML itself is identical for anonymous
  * visitors because auth state is resolved client-side.
@@ -36,7 +34,7 @@ const SESSION_COOKIES = [
 
 const CANONICAL_HOST = "usaattorneys.company";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   // Canonical host/scheme enforcement. The zone serves the site with a
   // 200 on http:// and on www. instead of redirecting, so the sitemap
   // (and every page) is reachable at four different URLs; auditors

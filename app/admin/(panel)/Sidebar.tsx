@@ -9,15 +9,17 @@ const NAV = [
   { href: "/admin/attorneys", label: "Attorneys" },
   { href: "/admin/reviews", label: "Reviews" },
   { href: "/admin/claims", label: "Claims" },
+  { href: "/admin/appointments", label: "Appointments" },
   { href: "/admin/blog", label: "Blog" },
   { href: "/admin/users", label: "Users" },
+  { href: "/admin/admins", label: "Admins" },
   { href: "/admin/settings", label: "Settings" },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [counts, setCounts] = useState<{ pendingReviews: number; pendingClaims: number } | null>(null);
+  const [counts, setCounts] = useState<{ pendingReviews: number; pendingClaims: number; pendingAppointments: number } | null>(null);
 
   useEffect(() => {
     fetch("/api/admin?action=stats")
@@ -27,6 +29,7 @@ export function Sidebar() {
           setCounts({
             pendingReviews: d.stats.pendingReviews ?? 0,
             pendingClaims: d.stats.pendingClaims ?? 0,
+            pendingAppointments: d.stats.pendingAppointments ?? 0,
           });
         }
       })
@@ -43,6 +46,7 @@ export function Sidebar() {
     if (!counts) return 0;
     if (href === "/admin/reviews") return counts.pendingReviews;
     if (href === "/admin/claims") return counts.pendingClaims;
+    if (href === "/admin/appointments") return counts.pendingAppointments;
     return 0;
   }
 

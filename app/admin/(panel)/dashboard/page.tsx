@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDb, isDbConfigured } from "@/lib/db";
 import { ensureCustomersTable } from "@/lib/customers";
+import { ensureAppointmentsTable } from "@/lib/appointments";
 import { requireAdmin } from "../require-admin";
 
 export const dynamic = "force-dynamic";
@@ -8,8 +9,9 @@ export const dynamic = "force-dynamic";
 async function getDashboardData() {
   if (!isDbConfigured()) return null;
   await ensureCustomersTable();
+  await ensureAppointmentsTable();
   const db = getDb();
-  const [a, c, pc, pr, tr, cu, pend] = await Promise.all([
+  const [a, c, pc, pr, tr, cu, pend, pa, pendAppts] = await Promise.all([
     db.execute("SELECT COUNT(*) AS n FROM attorneys"),
     db.execute("SELECT COUNT(*) AS n FROM attorneys WHERE claimed = 1"),
     db.execute("SELECT COUNT(*) AS n FROM claim_requests WHERE status = 'pending'"),
@@ -22,6 +24,13 @@ async function getDashboardData() {
             WHERE r.status = 'pending' ORDER BY r.created_at DESC LIMIT 5`,
       args: [],
     }),
+    db.execute("SELECT COUNT(*) AS n FROM appointment_requests WHERE status = 'pending'"),
+    db.execute({
+      sql: `SELECT ap.id, ap.visitor_name, ap.preferred_date, ap.preferred_time, ap.created_at, a.name AS attorney_name
+            FROM appointment_requests ap LEFT JOIN attorneys a ON a.slug = ap.attorney_slug
+            WHERE ap.status = 'pending' ORDER BY ap.created_at DESC LIMIT 5`,
+      args: [],
+    }),
   ]);
   return {
     attorneys: Number(a.rows[0]?.n ?? 0),
@@ -31,6 +40,8 @@ async function getDashboardData() {
     totalReviews: Number(tr.rows[0]?.n ?? 0),
     customers: Number(cu.rows[0]?.n ?? 0),
     pending: pend.rows,
+    pendingAppointments: Number(pa.rows[0]?.n ?? 0),
+    pendingAppts: pendAppts.rows,
   };
 }
 
@@ -45,6 +56,7 @@ export default async function DashboardPage() {
     { label: "Claimed Profiles", value: data?.claimed ?? "—" },
     { label: "Reviews to Moderate", value: data?.pendingReviews ?? "—" },
     { label: "Pending Claims", value: data?.pendingClaims ?? "—" },
+    { label: "Pending Appointments", value: data?.pendingAppointments ?? "—" },
     { label: "Registered Users", value: data?.customers ?? "—" },
     { label: "Published Articles", value: postCount },
   ];
@@ -95,6 +107,27 @@ export default async function DashboardPage() {
           {data.pendingClaims} claim request{data.pendingClaims === 1 ? "" : "s"} waiting —{" "}
           <Link href="/admin/claims" style={{ color: "var(--gold-2)" }}>review now →</Link>
         </p>
+      )}
+
+      <div className="admin-section-head">
+        <h2>Pending appointments</h2>
+        <Link href="/admin/appointments" className="admin-btn">All Appointments</Link>
+      </div>
+      {!data || data.pendingAppts.length === 0 ? (
+        <p className="admin-empty">Nothing waiting. 🎉</p>
+      ) : (
+        data.pendingAppts.map((ap) => (
+          <div key={String(ap.id)} className="admin-card">
+            <p>
+              <strong>{String(ap.visitor_name)}</strong> wants an appointment with{" "}
+              <strong>{String(ap.attorney_name ?? "—")}</strong>
+              {ap.preferred_date
+                ? ` on ${String(ap.preferred_date)}${ap.preferred_time ? ` at ${String(ap.preferred_time)}` : ""}`
+                : ""}
+            </p>
+            <p className="muted">Submitted {new Date(String(ap.created_at)).toLocaleString()}</p>
+          </div>
+        ))
       )}
 
       <h2 style={{ fontFamily: "var(--serif)", fontSize: 24, color: "#fff", margin: "34px 0 14px" }}>

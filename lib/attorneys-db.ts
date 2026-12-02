@@ -32,6 +32,7 @@ function rowToAttorney(r: DbAttorney): Attorney {
     yearsLicensed: r.years_licensed ?? undefined,
     bio: r.bio || undefined,
     claimed: r.claimed === 1,
+    adminStars: r.admin_stars ?? 0,
   };
 }
 

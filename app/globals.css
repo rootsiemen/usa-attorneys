@@ -966,6 +966,7 @@ a.card:hover {
 }
 .state-contact .sc-badge.claimed { background: var(--green); color: var(--cream); }
 .state-contact .sc-badge.unclaimed { background: var(--sage); color: var(--green); }
+.state-contact .sc-stars { display: block; margin-top: 5px; color: var(--gold); font-size: 13px; letter-spacing: 2px; }
 .state-contacts-cta {
   margin-top: 16px;
   background: var(--green);

@@ -46,6 +46,7 @@ export interface DbAttorney {
   years_licensed: number | null;
   bio: string;
   claimed: number;
+  admin_stars: number | null;
   created_at: string;
 }
 

@@ -18,6 +18,11 @@ import { DevCta } from "@/components/DevCta";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/Reviews";
 import { Faq } from "@/components/Faq";
+import { AttorneyRating } from "@/components/AttorneyRating";
+import { AppointmentForm } from "@/components/AppointmentForm";
+import { getRatingSummary, getUserRating } from "@/lib/ratings";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 export async function generateStaticParams() {
   const slugs = await getAllAttorneySlugs();
@@ -89,6 +94,15 @@ function telHref(phone: string): string {
 export default async function AttorneyPage({ params }: { params: Promise<{ slug: string }> }) {
   const attorney = await getAttorney((await params).slug);
   if (!attorney) notFound();
+
+  const ratingSummary = await getRatingSummary(attorney.slug).catch(() => ({
+    average: 0,
+    count: 0,
+  }));
+  const session = await getServerSession(authOptions).catch(() => null);
+  const myRating = session?.user?.email
+    ? await getUserRating(attorney.slug, session.user.email).catch(() => 0)
+    : 0;
 
   const state = getState(attorney.state);
   const url = `${SITE_URL}/attorney/${attorney.slug}`;
@@ -290,6 +304,13 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
               ) : (
                 <span className="badge-unclaimed">Unclaimed Profile</span>
               )}
+              <AttorneyRating
+                slug={attorney.slug}
+                adminStars={attorney.adminStars ?? 0}
+                initialAverage={ratingSummary.average}
+                initialCount={ratingSummary.count}
+                initialMine={myRating}
+              />
             </div>
           </div>
         </div>
@@ -345,6 +366,14 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
               <strong>Years licensed:</strong> {attorney.yearsLicensed}
             </p>
           )}
+
+          <h2>Book an Appointment</h2>
+          <p>
+            Request an appointment with {attorney.name}
+            {attorney.firm ? ` at ${attorney.firm}` : ""}. The firm will
+            confirm the time by email.
+          </p>
+          <AppointmentForm slug={attorney.slug} attorneyName={attorney.name} />
 
           {attorney.bio && (
             <>

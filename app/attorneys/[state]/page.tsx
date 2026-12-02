@@ -342,6 +342,11 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
                 ) : (
                   <span className="sc-badge unclaimed">Unclaimed</span>
                 )}
+                {(a.adminStars ?? 0) > 0 && (
+                  <span className="sc-stars" aria-label={`Directory rating: ${a.adminStars} out of 5 stars`}>
+                    {"★".repeat(a.adminStars ?? 0)}{"☆".repeat(5 - (a.adminStars ?? 0))}
+                  </span>
+                )}
               </span>
             </Link>
           </li>

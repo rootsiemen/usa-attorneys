@@ -114,12 +114,15 @@ export async function GET(req: NextRequest) {
   try {
     const db = getDb();
     if (action === "stats") {
-      const [a, c, pc, pr, tr] = await Promise.all([
+      const { ensureAppointmentsTable } = await import("@/lib/appointments");
+      await ensureAppointmentsTable();
+      const [a, c, pc, pr, tr, pa] = await Promise.all([
         db.execute("SELECT COUNT(*) AS n FROM attorneys"),
         db.execute("SELECT COUNT(*) AS n FROM attorneys WHERE claimed = 1"),
         db.execute("SELECT COUNT(*) AS n FROM claim_requests WHERE status = 'pending'"),
         db.execute("SELECT COUNT(*) AS n FROM reviews WHERE status = 'pending'"),
         db.execute("SELECT COUNT(*) AS n FROM reviews"),
+        db.execute("SELECT COUNT(*) AS n FROM appointment_requests WHERE status = 'pending'"),
       ]);
       return NextResponse.json({
         stats: {
@@ -128,6 +131,7 @@ export async function GET(req: NextRequest) {
           pendingClaims: Number(pc.rows[0]?.n ?? 0),
           pendingReviews: Number(pr.rows[0]?.n ?? 0),
           totalReviews: Number(tr.rows[0]?.n ?? 0),
+          pendingAppointments: Number(pa.rows[0]?.n ?? 0),
         },
       });
     }
@@ -137,7 +141,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ attorneys: [] });
       }
       const res = await db.execute({
-        sql: `SELECT slug, name, firm, city, state, phone, website, address, claimed
+        sql: `SELECT slug, name, firm, city, state, phone, website, address, claimed, admin_stars
               FROM attorneys WHERE name LIKE ? OR firm LIKE ?
               ORDER BY name LIMIT 50`,
         args: [`%${q}%`, `%${q}%`],
@@ -162,6 +166,26 @@ export async function GET(req: NextRequest) {
         args: [status],
       });
       return NextResponse.json({ reviews: res.rows });
+    }
+    if (action === "admins") {
+      const { ensureAdminTables } = await import("@/lib/admin-auth");
+      await ensureAdminTables();
+      const res = await db.execute(
+        "SELECT id, email, created_at FROM admin_users ORDER BY created_at ASC"
+      );
+      return NextResponse.json({ admins: res.rows });
+    }
+    if (action === "appointments") {
+      const { ensureAppointmentsTable } = await import("@/lib/appointments");
+      await ensureAppointmentsTable();
+      const res = await db.execute({
+        sql: `SELECT ap.*, a.name AS attorney_name, a.city AS attorney_city
+              FROM appointment_requests ap
+              LEFT JOIN attorneys a ON a.slug = ap.attorney_slug
+              WHERE ap.status = ? ORDER BY ap.created_at DESC LIMIT 200`,
+        args: [status],
+      });
+      return NextResponse.json({ appointments: res.rows });
     }
     return NextResponse.json({ error: "Unknown action" }, { status: 400 });
   } catch (e) {
@@ -238,7 +262,18 @@ export async function POST(req: NextRequest) {
     }
   }
   const id = Number(body.id);
-  if (!Number.isInteger(id) || id <= 0) {
+  // Only the claim/review/appointment moderation actions are keyed by
+  // numeric id; slug- and session-keyed actions (update-attorney,
+  // change-password, admin management, set-stars) skip this check.
+  if (
+    (action === "approve-claim" ||
+      action === "reject-claim" ||
+      action === "approve-review" ||
+      action === "reject-review" ||
+      action === "approve-appointment" ||
+      action === "reject-appointment") &&
+    (!Number.isInteger(id) || id <= 0)
+  ) {
     return NextResponse.json({ error: "Valid id is required" }, { status: 400 });
   }
   try {
@@ -277,6 +312,19 @@ export async function POST(req: NextRequest) {
         sql: "UPDATE reviews SET status = ? WHERE id = ?",
         args: [status, id],
       });
+      return NextResponse.json({ ok: true, status });
+    }
+    if (action === "approve-appointment" || action === "reject-appointment") {
+      const status = action === "approve-appointment" ? "approved" : "rejected";
+      const { setAppointmentStatus } = await import("@/lib/appointments");
+      const cur = await db.execute({
+        sql: "SELECT id FROM appointment_requests WHERE id = ?",
+        args: [id],
+      });
+      if (cur.rows.length === 0) {
+        return NextResponse.json({ error: "Appointment not found" }, { status: 404 });
+      }
+      await setAppointmentStatus(id, status);
       return NextResponse.json({ ok: true, status });
     }
     if (action === "update-attorney") {
@@ -361,6 +409,31 @@ export async function POST(req: NextRequest) {
       });
       return NextResponse.json({ ok: true, slug }, { status: 201 });
     }
+    if (action === "set-stars") {
+      const slug = String(body.slug || "").trim().toLowerCase().slice(0, 160);
+      const stars = Number(body.stars);
+      if (!slug) {
+        return NextResponse.json({ error: "slug is required" }, { status: 400 });
+      }
+      if (!Number.isInteger(stars) || stars < 0 || stars > 5) {
+        return NextResponse.json(
+          { error: "Stars must be a whole number from 0 to 5" },
+          { status: 400 }
+        );
+      }
+      const cur = await db.execute({
+        sql: "SELECT slug FROM attorneys WHERE slug = ? LIMIT 1",
+        args: [slug],
+      });
+      if (cur.rows.length === 0) {
+        return NextResponse.json({ error: "Attorney not found" }, { status: 404 });
+      }
+      await db.execute({
+        sql: "UPDATE attorneys SET admin_stars = ? WHERE slug = ?",
+        args: [stars, slug],
+      });
+      return NextResponse.json({ ok: true, stars });
+    }
     if (action === "change-password") {
       const adminEmail = await getAdminSession();
       if (!adminEmail) return unauthorized();
@@ -383,6 +456,64 @@ export async function POST(req: NextRequest) {
       await db.execute({
         sql: "UPDATE admin_users SET password_hash = ?, updated_at = datetime('now') WHERE email = ?",
         args: [await hashPassword(newPassword), adminEmail],
+      });
+      return NextResponse.json({ ok: true });
+    }
+    if (action === "create-admin" || action === "delete-admin") {
+      const adminEmail = await getAdminSession();
+      if (!adminEmail) return unauthorized();
+      const { OWNER_EMAIL, ensureAdminTables, hashPassword } = await import("@/lib/admin-auth");
+      if (adminEmail.toLowerCase() !== OWNER_EMAIL.toLowerCase()) {
+        return NextResponse.json(
+          { error: "Only the owner can manage admins" },
+          { status: 403 }
+        );
+      }
+      await ensureAdminTables();
+      const email = String(body.email ?? "").trim().toLowerCase().slice(0, 160);
+      if (action === "create-admin") {
+        const password = String(body.password ?? "");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return NextResponse.json({ error: "Enter a valid email address" }, { status: 400 });
+        }
+        if (password.length < 10 || password.length > 128) {
+          return NextResponse.json(
+            { error: "Password must be 10–128 characters" },
+            { status: 400 }
+          );
+        }
+        const existing = await db.execute({
+          sql: "SELECT id FROM admin_users WHERE email = ? LIMIT 1",
+          args: [email],
+        });
+        if (existing.rows.length > 0) {
+          return NextResponse.json(
+            { error: "An admin with this email already exists" },
+            { status: 409 }
+          );
+        }
+        await db.execute({
+          sql: "INSERT INTO admin_users (email, password_hash) VALUES (?, ?)",
+          args: [email, await hashPassword(password)],
+        });
+        return NextResponse.json({ ok: true }, { status: 201 });
+      }
+      // delete-admin
+      if (email.toLowerCase() === OWNER_EMAIL.toLowerCase()) {
+        return NextResponse.json(
+          { error: "The owner account cannot be removed" },
+          { status: 400 }
+        );
+      }
+      if (email === adminEmail.toLowerCase()) {
+        return NextResponse.json(
+          { error: "You cannot remove your own account" },
+          { status: 400 }
+        );
+      }
+      await db.execute({
+        sql: "DELETE FROM admin_users WHERE email = ?",
+        args: [email],
       });
       return NextResponse.json({ ok: true });
     }

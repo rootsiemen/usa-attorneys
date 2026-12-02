@@ -13,6 +13,7 @@ interface AttorneyRow {
   website: string;
   address: string;
   claimed: number;
+  admin_stars: number;
 }
 
 const EMPTY = { name: "", firm: "", city: "", state: "", phone: "", website: "", address: "" };
@@ -101,6 +102,21 @@ export function AttorneysManager() {
     }
   }
 
+  async function setStars(a: AttorneyRow, stars: number) {
+    const r = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "set-stars", slug: a.slug, stars }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      setResults((rs) => rs.map((x) => (x.slug === a.slug ? { ...x, admin_stars: stars } : x)));
+      setMsg(stars > 0 ? `Stars updated ✓ — ${a.name} now shows ${stars}/5` : `Stars cleared ✓ — ${a.name}`);
+    } else {
+      setMsg(d.error || "Could not update stars");
+    }
+  }
+
   async function deleteAttorney(a: AttorneyRow) {
     if (!confirm(`Delete "${a.name}" permanently? This also removes their reviews and claim requests.`)) return;
     const r = await fetch("/api/admin", {
@@ -169,6 +185,31 @@ export function AttorneysManager() {
                 {[a.firm, a.city, a.state].filter(Boolean).join(" · ")}
               </p>
               {a.phone && <p className="muted" style={{ margin: 0 }}>📞 {a.phone}</p>}
+              <p style={{ margin: "8px 0 0", display: "flex", alignItems: "center", gap: 4 }}>
+                <span className="muted" style={{ marginRight: 4 }}>Admin stars:</span>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-label={`Set ${n} star${n === 1 ? "" : "s"} for ${a.name}`}
+                    onClick={() => setStars(a, n === a.admin_stars ? 0 : n)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      padding: 2,
+                      fontSize: 19,
+                      lineHeight: 1,
+                      color: n <= (a.admin_stars || 0) ? "var(--gold)" : "#5a6270",
+                    }}
+                  >
+                    ★
+                  </button>
+                ))}
+                {(a.admin_stars || 0) > 0 && (
+                  <span className="muted" style={{ marginLeft: 4 }}>{a.admin_stars}/5</span>
+                )}
+              </p>
             </div>
             <div className="admin-btn-row" style={{ marginTop: 0 }}>
               <button className="admin-btn" onClick={() => startEdit(a)}>Edit</button>

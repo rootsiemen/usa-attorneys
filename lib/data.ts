@@ -3466,6 +3466,8 @@ export interface Attorney {
   bio?: string;
   /** false = seeded from public records, true = attorney claimed/verified the profile. */
   claimed: boolean;
+  /** Stars (0–5) assigned by the site admin; 0/undefined = none. Shown on the profile and listings. */
+  adminStars?: number;
 }
 
 
