@@ -142,6 +142,10 @@ export default function Page() {
           href: "/blog/personal-injury-lawyer-contingency-fee-math",
           anchor: "personal injury lawyer fees: the contingency fee math",
         },
+        {
+          href: "/motorcycle-accident-lawyer",
+          anchor: "hurt on a motorcycle instead? find a motorcycle accident attorney",
+        },
       ]}
       relatedSlugs={[
         "personal-injury-settlement-calculator",

@@ -314,6 +314,22 @@ export default async function PracticePage({
     })),
   };
 
+  const itemListLd =
+    attorneys.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `${p.title} listings`,
+          numberOfItems: allAttorneys.length,
+          itemListElement: attorneys.map((a, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: a.name,
+            url: `${SITE_URL}/attorney/${a.slug}`,
+          })),
+        }
+      : null;
+
   const mainProse = (
     <>
       <h2>What a {p.title} Does</h2>
@@ -346,12 +362,47 @@ export default async function PracticePage({
           {s.blocks.map((b, i) =>
             b.type === "p" ? (
               <p key={i}>{b.text}</p>
-            ) : (
+            ) : b.type === "ul" ? (
               <ul key={i}>
                 {b.items.map((item, j) => (
                   <li key={j}>{item}</li>
                 ))}
               </ul>
+            ) : b.type === "table" ? (
+              <div key={i} className="data-table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      {b.head.map((h, j) => (
+                        <th key={j}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((row, j) => (
+                      <tr key={j}>
+                        {row.map((cell, k) => (
+                          <td key={k}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={i}
+                src={b.src}
+                alt={b.alt}
+                loading="lazy"
+                style={{
+                  maxWidth: "100%",
+                  height: "auto",
+                  borderRadius: 16,
+                  margin: "8px 0 20px",
+                }}
+              />
             ),
           )}
         </div>
@@ -383,6 +434,7 @@ export default async function PracticePage({
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={faqLd} />
+      {itemListLd && <JsonLd data={itemListLd} />}
       <section className="page-hero">
         <div className="container">
           <nav aria-label="Breadcrumb" className="breadcrumb">
@@ -396,6 +448,9 @@ export default async function PracticePage({
             {p.title} <em>Near You</em>
           </h1>
           <p>{p.directAnswer}</p>
+          {p.lastUpdated && (
+            <p className="contacts-sub">Last updated: {p.lastUpdated}</p>
+          )}
         </div>
       </section>
 
@@ -417,7 +472,10 @@ export default async function PracticePage({
                     : `${attorneys.length} ${
                         attorneys.length === 1 ? "attorney" : "attorneys"
                       } listed. `}
-                  Tap a name for the full profile.
+                  Tap a name for the full profile. Listings are compiled
+                  from public records (state bar listings and firm
+                  websites); attorneys can claim and correct their profile
+                  free.
                 </p>
                 <ul className="state-contact-list">
                   {attorneys.map((a) => (
@@ -515,22 +573,26 @@ export default async function PracticePage({
         </div>
         <div className="container">
           <div className="center">
-            {TOP_STATES.map((slug) => {
-              const s = ALL_STATES.find((st) => st.slug === slug)!;
-              return (
-                <Link
-                  key={slug}
-                  href={`/attorneys/${slug}`}
-                  className="state-pill"
-                >
-                  {s.name}
-                </Link>
-              );
-            })}
+            {(p.showAllStates
+              ? ALL_STATES
+              : TOP_STATES.map(
+                  (slug) => ALL_STATES.find((st) => st.slug === slug)!,
+                )
+            ).map((s) => (
+              <Link
+                key={s.slug}
+                href={`/attorneys/${s.slug}`}
+                className="state-pill"
+              >
+                {s.name}
+              </Link>
+            ))}
           </div>
-          <p className="center mt-2">
-            <Link href="/attorneys">View all 50 states →</Link>
-          </p>
+          {!p.showAllStates && (
+            <p className="center mt-2">
+              <Link href="/attorneys">View all 50 states →</Link>
+            </p>
+          )}
         </div>
         <div className="container prose">
           <div className="cta-banner">

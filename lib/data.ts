@@ -2486,7 +2486,12 @@ export const ALL_STATES: StateInfo[] = [...STATES, ...STATES_2];
 
 export interface PracticeSection {
   heading: string;
-  blocks: ({ type: "p"; text: string } | { type: "ul"; items: string[] })[];
+  blocks: (
+    | { type: "p"; text: string }
+    | { type: "ul"; items: string[] }
+    | { type: "table"; head: string[]; rows: string[][] }
+    | { type: "img"; src: string; alt: string }
+  )[];
 }
 
 export interface PracticeArea {
@@ -2508,6 +2513,10 @@ export interface PracticeArea {
    *  Used sparingly, for practice areas with enough search demand to justify
    *  long-form on-page content (currently only motorcycle accidents). */
   extraSections?: PracticeSection[];
+  /** Optional visible freshness line rendered under the hero answer. */
+  lastUpdated?: string;
+  /** Link all 50 state pages instead of the top-states shortlist. */
+  showAllStates?: boolean;
   faqs: Faq[];
 }
 
@@ -3226,9 +3235,11 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     slug: "motorcycle-accident-lawyer",
     title: "Motorcycle Accident Lawyer",
     shortTitle: "Motorcycle Accidents",
-    metaTitle: "Motorcycle Accident Lawyer: 33%–40% Fee, $0 Upfront",
+    metaTitle: "Motorcycle Accident Attorney Near You: Fees & Settlements (2026)",
     metaDescription:
-      "Hurt in a motorcycle crash? Fees (33-40% contingency, no win no fee), average settlements by injury severity, helmet and lane-splitting rules — explained plainly.",
+      "Find a motorcycle accident attorney near you — free consultation, $0 upfront (33–40% contingency). Settlement ranges by injury, helmet and lane-splitting rules, and listed attorneys in all 50 states.",
+    lastUpdated: "December 10, 2026",
+    showAllStates: true,
     directAnswer:
       "What does a motorcycle accident lawyer do? A motorcycle accident lawyer represents riders hurt in crashes — fighting the built-in bias that motorcyclists are reckless, proving the other driver was at fault, and navigating motorcycle-specific issues like helmet laws, lane-splitting rules, and severe injury valuations. They know that a jury's first instinct about a rider is often wrong, and they build the case to overcome it.",
     intro:
@@ -3237,7 +3248,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       "Counter rider bias from the start — frame the case around the driver's negligence, not the motorcycle, in every filing and negotiation.",
       "Preserve bike-specific evidence: helmet damage patterns, gear abrasion, skid marks, bike computer data, and helmet or dash camera footage.",
       "Handle helmet-law issues — in many states, not wearing a helmet can reduce but not eliminate recovery, and the defense must still prove the helmet would have prevented your specific injuries.",
-      "Address lane-splitting and filtering questions with your state's actual law — legal only in California for full splitting, with limited filtering now allowed in Utah, Montana, Arizona, Colorado, and Minnesota.",
+      "Address lane-splitting and filtering questions with your state's actual law — full splitting is legal in California and, since July 2025, Minnesota, with limited filtering allowed in Utah, Montana, Arizona, and Colorado.",
       "Work with trauma doctors and life-care planners to document catastrophic injuries — road rash, degloving, amputations, traumatic brain injury — that define motorcycle cases.",
       "Stack every available policy: the at-fault driver's liability, your own uninsured/underinsured motorist coverage, and umbrella policies most riders don't know they have.",
     ],
@@ -3275,6 +3286,21 @@ export const PRACTICE_AREAS: PracticeArea[] = [
             type: "p",
             text: "Health-insurance liens are separate: what your insurer paid for crash treatment often must be repaid from the settlement. Before accepting any offer, get a written settlement statement — gross recovery, fee, costs, liens, and your net.",
           },
+          {
+            type: "p",
+            text: "How the contingency percentage typically moves with the stage of the case:",
+          },
+          {
+            type: "table",
+            head: ["Case stage", "Typical fee", "What you pay upfront"],
+            rows: [
+              ["Free consultation and case review", "No fee", "$0"],
+              ["Settles before a lawsuit is filed", "About 33% (one-third)", "$0 — fee comes out of the recovery"],
+              ["Lawsuit filed; settles in litigation or mediation", "33%–40%, per your agreement", "$0 — firm advances case costs"],
+              ["Goes to trial", "Around 40%", "$0 — no recovery, no attorney's fee"],
+              ["Appeal after trial", "Varies; sometimes an added percentage", "Set in writing before the appeal"],
+            ],
+          },
         ],
       },
       {
@@ -3285,12 +3311,29 @@ export const PRACTICE_AREAS: PracticeArea[] = [
             text: "No official average decides your case, but motorcycle settlements cluster into recognizable bands by injury severity. Treat these as orientation, not a quote: fault clarity and the insurance actually available move a case within — or out of — its band.",
           },
           {
-            type: "ul",
-            items: [
-              "Minor injuries — road rash, sprains, bruising, an ER visit and a few weeks of recovery: roughly $10,000–$30,000. These cases turn on complete medical documentation; treatment gaps shrink them fast.",
-              "Moderate injuries — fractures needing surgery, torn ligaments, months off work, permanent scarring: roughly $30,000–$100,000, and higher where recovery is incomplete or a second surgery follows.",
-              "Severe and catastrophic injuries — traumatic brain injury, spinal cord damage, amputation, permanent disability: $100,000 to well over $1,000,000 when coverage exists, because lifetime care and lost earning capacity dominate the math.",
-              "Fatal crashes: wrongful-death recoveries vary widest of all, driven by the rider's age, earnings, and dependents — always evaluated case by case.",
+            type: "table",
+            head: ["Injury severity", "Typical settlement range", "What drives the number"],
+            rows: [
+              [
+                "Minor — road rash, sprains, bruising; ER visit, weeks of recovery",
+                "$10,000–$30,000",
+                "Complete medical documentation; treatment gaps shrink these fast",
+              ],
+              [
+                "Moderate — fractures needing surgery, torn ligaments, months off work, permanent scarring",
+                "$30,000–$100,000+",
+                "Surgery, incomplete recovery, or a second operation pushes higher",
+              ],
+              [
+                "Severe / catastrophic — traumatic brain injury, spinal cord damage, amputation, permanent disability",
+                "$100,000–$1,000,000+",
+                "Lifetime care and lost earning capacity dominate — if coverage exists",
+              ],
+              [
+                "Fatal crash (wrongful death)",
+                "Varies widest of all",
+                "Rider's age, earnings, and dependents; always evaluated case by case",
+              ],
             ],
           },
           {
@@ -3350,11 +3393,161 @@ export const PRACTICE_AREAS: PracticeArea[] = [
         blocks: [
           {
             type: "p",
-            text: "Helmet law is state law, and it varies more than riders expect. About 18 states and Washington, DC require a helmet for every rider; most other states require one only for younger riders (typically under 18 or 21) or riders without specified insurance; Illinois, Iowa, and New Hampshire have no helmet requirement at all. If you were not wearing one, expect the insurer to argue a helmet would have reduced your head injuries — but that argument is injury-specific: a helmet changes nothing about a broken leg or a crushed pelvis, and your lawyer should hold them to it.",
+            text: "Helmet law is state law, and it varies more than riders expect. Seventeen states and Washington, DC require a helmet for every rider; 30 states require one only for some riders — typically those under 18 or 21, sometimes with insurance or training conditions for adults who ride without one; Illinois, Iowa, and New Hampshire have no helmet requirement at all. If you were not wearing one, expect the insurer to argue a helmet would have reduced your head injuries — but that argument is injury-specific: a helmet changes nothing about a broken leg or a crushed pelvis, and your lawyer should hold them to it.",
           },
           {
             type: "p",
-            text: "Lane splitting — riding between lanes of slow or stopped traffic — is fully legal only in California. A handful of states (Utah, Montana, Arizona, Colorado, and Minnesota) now allow limited lane filtering under strict speed and traffic conditions. Everywhere else, splitting is treated as an illegal lane change, so if you were splitting when the crash happened, expect the insurer to assign you a share of fault. The law at your crash location applies, not the law where you live.",
+            text: "Lane splitting — riding between lanes of slow or stopped traffic — is fully legal in California, and since July 1, 2025 in Minnesota (25 mph or less, and no more than 15 mph faster than surrounding traffic). Four more states — Utah, Montana, Arizona, and Colorado — allow limited lane filtering past stopped or near-stopped traffic under strict speed and road conditions. Everywhere else, splitting is treated as an illegal lane change, so if you were splitting when the crash happened, expect the insurer to assign you a share of fault. The law at your crash location applies, not the law where you live.",
+          },
+          {
+            type: "table",
+            head: ["Rule", "Where it applies", "What it means for your claim"],
+            rows: [
+              [
+                "Universal helmet law (every rider)",
+                "17 states + DC: AL, CA, GA, LA, MD, MA, MS, NV, NJ, NY, NC, OR, TN, VT, VA, WA, WV",
+                "Riding without a helmet is a violation; expect a comparative-fault argument on head injuries",
+              ],
+              [
+                "Partial helmet law (some riders)",
+                "30 states — usually riders under 18 or 21; some add insurance/training conditions",
+                "If the law did not require you to wear one, the insurer's helmet argument is weaker but still raised",
+              ],
+              [
+                "No helmet law",
+                "Illinois, Iowa, New Hampshire",
+                "No helmet requirement for any rider; non-use alone is not negligence per se",
+              ],
+              [
+                "Lane splitting legal",
+                "California (Veh. Code § 21658.1); Minnesota since July 2025 (≤25 mph, ≤15 mph over traffic)",
+                "Splitting within the rules is not fault by itself; speed and care still matter",
+              ],
+              [
+                "Lane filtering only",
+                "Utah, Montana, Arizona, Colorado — stopped/slow traffic, strict speed caps (typically ≤15–20 mph)",
+                "Filtering outside the conditions can be cited and used to assign you fault",
+              ],
+              [
+                "Splitting/filtering not allowed",
+                "All other states",
+                "Expect the insurer to assign a share of fault if you were between lanes",
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Common Motorcycle Accident Injuries",
+        blocks: [
+          {
+            type: "img",
+            src: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1200&q=80&auto=format&fit=crop",
+            alt: "Motorcyclist riding on an open highway",
+          },
+          {
+            type: "p",
+            text: "Without a steel frame around them, riders absorb crash forces directly — which is why motorcycle injuries skew far more severe than car-crash injuries, and why documentation quality decides so much of the claim's value:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Road rash and degloving: skin and tissue torn away by pavement. Severe cases need skin grafts, carry infection risk, and leave permanent scarring that insurers chronically undervalue.",
+              "Fractures: legs, pelvis, wrists, and collarbones take the first impact. Compound fractures and joint injuries often mean surgery, hardware, and arthritis years later.",
+              "Traumatic brain injury (TBI): concussions through severe TBI, possible even with a helmet. Cognitive symptoms may surface weeks later — a reason never to settle in the first month.",
+              "Spinal cord injuries: from herniated discs to paralysis. These drive the largest settlements because lifetime care and lost earning capacity dominate the calculation.",
+              "Amputation and limb loss: crush and degloving injuries sometimes leave no surgical alternative; prosthetics and lifetime replacement costs belong in the demand.",
+              "Internal injuries: organ damage and internal bleeding that present late. Same-day emergency evaluation protects both the rider and the claim.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What Compensation Can a Motorcycle Accident Claim Cover?",
+        blocks: [
+          {
+            type: "p",
+            text: "A claim is built from documented categories of loss. The strongest demands prove each line with records rather than asserting a round number:",
+          },
+          {
+            type: "table",
+            head: ["Category", "What it covers", "How it is documented"],
+            rows: [
+              ["Medical expenses", "ER, surgery, hospital, rehab, medication, future care and surgeries", "Bills and records; life-care plan for future needs"],
+              ["Lost wages", "Pay missed during treatment and recovery", "Employer records, pay stubs, tax returns"],
+              ["Lost earning capacity", "Reduced ability to work in the future, including career change", "Vocational and economic expert reports"],
+              ["Pain and suffering", "Physical pain, scarring, loss of enjoyment of life", "Treatment history, photos, personal journal"],
+              ["Property damage", "Bike repair or replacement, helmet and gear", "Estimates, receipts, photos of damage"],
+              ["Punitive damages", "Extra damages where the driver's conduct was egregious (e.g., drunk driving); capped or barred in some states", "Evidence of recklessness or intoxication"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Two limits sit above every category: the insurance actually available (the at-fault driver's policy plus your own UM/UIM and umbrella coverage), and your state's fault rules, which reduce the award by your share of blame. A motorcycle accident attorney inventories every policy before valuing the case, because the coverage ceiling — not the injury — is what caps most recoveries.",
+          },
+        ],
+      },
+      {
+        heading: "The Motorcycle Accident Case Process and Timeline",
+        blocks: [
+          {
+            type: "p",
+            text: "Most motorcycle cases follow the same path. Timelines below are typical ranges, not promises — severe injuries and disputed fault stretch every stage:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Free consultation and investigation (days to weeks): the attorney reviews the police report, preserves the bike and gear as evidence, identifies every insurance policy, and sends preservation letters before footage and records disappear.",
+              "Medical treatment and documentation (weeks to months): you treat until maximum medical improvement — the point where your condition stabilizes. Settling before this point prices injuries that may still worsen.",
+              "Demand and negotiation (weeks to a few months): with treatment documented, the attorney sends a demand package and negotiates. Clear-fault cases with finished treatment often settle here, commonly within a few months of the crash.",
+              "Lawsuit and discovery (months to a year or more): if the insurer will not pay fairly, suit is filed. Both sides exchange evidence, take depositions, and retain experts — reconstructionists, doctors, economists.",
+              "Mediation and trial: most filed cases still settle, often at mediation. A case that goes to a jury verdict commonly takes one to two years from the crash, sometimes longer in busy courts.",
+              "Settlement payment and liens: after agreement or verdict, medical liens and health-insurance repayment claims are negotiated down before you receive your net share — always with a written settlement statement.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Insurance Tactics and Mistakes That Shrink Motorcycle Claims",
+        blocks: [
+          {
+            type: "img",
+            src: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=1200&q=80&auto=format&fit=crop",
+            alt: "Rider in full protective gear on a motorcycle",
+          },
+          {
+            type: "p",
+            text: "Adjusters handle motorcycle claims with a playbook built on rider bias. Knowing the moves is half of defeating them:",
+          },
+          {
+            type: "ul",
+            items: [
+              "The recorded statement: an adjuster calls within days, friendly and concerned, hoping you will speculate about speed or admit uncertainty. You are not required to give the other driver's insurer a recorded statement — decline and refer them to your attorney.",
+              "The quick lowball check: an early offer arrives before injuries are fully diagnosed. Signing a release usually ends the entire claim, including complications discovered later.",
+              "Blame shifting: claims that you were speeding, weaving, or invisible — often with no evidence. Reconstruction, camera footage, and early witness statements are the antidote.",
+              "Treatment-gap arguments: any pause in medical care becomes 'the injury must not have been serious.' Keep appointments and follow restrictions; document why if you must miss care.",
+              "Social media surveillance: photos of you riding, working, or smiling at an event get used to dispute pain claims. Post nothing about the crash or your recovery while the claim is open.",
+              "Repairing or scrapping the bike and gear: the motorcycle, helmet, and jacket are physical evidence of impact direction and force. Preserve them until your attorney documents them.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Filing Deadlines: How Long You Have to Sue",
+        blocks: [
+          {
+            type: "p",
+            text: "Every state sets a statute of limitations for injury lawsuits, and motorcycle claims follow the same clock as other personal injury cases. In most states the deadline is two or three years from the crash date. The outliers matter: Kentucky and Tennessee allow just one year for most injury claims (Kentucky gives two years for motor vehicle cases), Louisiana moved from one year to two for injuries after July 1, 2024, and Maine, Minnesota, and North Dakota allow six years. Missing your deadline usually ends the claim entirely, however clear the other driver's fault.",
+          },
+          {
+            type: "ul",
+            items: [
+              "Government claims run faster: if a city bus, public employee, or defective public road contributed, formal notice deadlines can be as short as 90 to 180 days — far inside the normal filing window.",
+              "Wrongful death has its own clock: when a rider is killed, the family's deadline is often shorter than the injury deadline and usually runs from the date of death, not the crash.",
+              "Minors get more time in many states: the clock for an injured child passenger often does not start until age 18, though parents' own claims for medical bills may not wait.",
+              "The discovery rule rarely helps in crash cases: because injuries from a collision are usually obvious immediately, courts seldom extend the deadline — do not count on an exception.",
+              "Evidence deadlines are shorter than legal ones: surveillance video is overwritten in days, witnesses scatter, and road conditions change. The practical deadline to call an attorney is measured in days, not years.",
+            ],
           },
         ],
       },
@@ -3373,6 +3566,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
               "Get the fee in writing: the percentage, whether it rises if suit is filed, and whether case costs come out before or after the fee.",
               "Ask which experts they use — reconstructionists, life-care planners, economists — because severe-injury cases are won on expert evidence.",
               "Check that they understand motorcycle insurance stacking: the at-fault policy, your UM/UIM on both bike and auto policies, and any umbrella coverage.",
+              "Ask who handles your case day to day, how often you will get updates, and whether medical liens will be negotiated down as part of the settlement — lien reduction is often worth as much as a higher gross offer.",
+              "Ask what could reduce your recovery in your state: helmet non-use, lane position, comparative fault rules, and any damage caps that apply.",
               "Treat pressure to sign immediately, guaranteed outcomes, or fees demanded upfront as disqualifiers. A legitimate contingency practice charges nothing to start.",
             ],
           },
@@ -3386,7 +3581,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       },
       {
         q: "Is lane splitting legal, and does it affect my claim?",
-        a: "Full lane splitting is legal only in California. Limited lane filtering — passing stopped or very slow traffic at low speed — is now legal in Utah, Montana, Arizona, Colorado, and Minnesota, each with specific speed and road conditions. Everywhere else, splitting can be cited as unsafe lane use or reckless driving, which the insurer will use against you. A lawyer checks exactly what your state's law allowed at your crash location.",
+        a: "Full lane splitting is legal in California and, since July 1, 2025, in Minnesota (25 mph or less, no more than 15 mph faster than traffic). Limited lane filtering — passing stopped or very slow traffic at low speed — is legal in Utah, Montana, Arizona, and Colorado, each with specific speed and road conditions. Everywhere else, splitting can be cited as unsafe lane use or reckless driving, which the insurer will use against you. A lawyer checks exactly what your state's law allowed at your crash location.",
       },
       {
         q: "Why do motorcycle cases need a specialist instead of any injury lawyer?",
