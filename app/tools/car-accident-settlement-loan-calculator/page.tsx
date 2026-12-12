@@ -197,6 +197,10 @@ export default function Page() {
       faqs={faqs}
       blogLinks={[
         {
+          href: "/blog/car-accident-settlement-loan-2026",
+          anchor: "car accident settlement loans explained: costs, traps, and alternatives",
+        },
+        {
           href: "/blog/average-car-accident-settlement-2026",
           anchor: "average car accident settlement amounts in 2026",
         },
