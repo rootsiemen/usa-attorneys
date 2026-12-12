@@ -13,6 +13,11 @@ keywords:
 
 An **Uber accident settlement** is decided by a question most injured people never think to ask: what was the driver doing at the exact second of the crash? Was the app off, was the driver waiting for a ping, or was a passenger already in the car? That one fact picks which insurance policy pays — and the difference between the smallest and largest policy is the difference between a $50,000 ceiling and a $1,000,000 one. Two passengers with identical broken wrists can walk away with settlements tens of thousands of dollars apart, purely because of the phase their ride was in.
 
+## Before You Accept a Uber Accident Settlement, Read This
+
+For **what is a houston uber accident settlement actually worth?**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 This article does the math the way it actually works: the three coverage periods, the payout ranges by injury, the insurer-bounce problem, the arbitration clause buried in the terms of service, and three worked examples that show how the same crash changes value when the phase changes. No averages without context, no promises — just the numbers and the mechanics.
 
 ![A car driving on a highway at speed, representing a rideshare trip in progress](https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&q=80&auto=format&fit=crop)

@@ -12,6 +12,11 @@ keywords:
 
 Most people get the first ten minutes after a fall wrong, and that mistake costs them later. They apologize, they brush themselves off, they walk out of the store without a single photo — and then, three weeks later, when the back pain turns out to be a herniated disc, the wet floor has been mopped, the security footage has been overwritten, and the store's insurer is asking why there is no record that anything happened at all. Knowing what to do after a slip and fall accident is not about being dramatic in the moment. It is about building a paper trail while the evidence still exists, because in a fall case the evidence has a shorter shelf life than your injuries do.
 
+## The First Mistake After Slip And Fall Accident Can Cost You
+
+If you are looking up **what to do slip and fall**, timing matters. Preserve evidence, document losses, watch every deadline, and avoid statements or signatures you do not understand until you know your options.
+
+
 This guide works on a clock, not a vague list. The first hour is about safety and proof. The first 72 hours are about medical documentation. The first 30 days are about deadlines and decisions. Follow it in order, and you will walk into any conversation with an insurer — or a [personal injury lawyer](/personal-injury-lawyer) — with a file that speaks for itself.
 
 ![Grocery store aisle where a slip and fall accident can happen on a wet floor](https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format&fit=crop)

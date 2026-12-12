@@ -13,6 +13,11 @@ keywords:
 
 Choosing an [immigration attorney](/immigration-attorney) is nothing like choosing a plumber or even another kind of lawyer. In most legal areas, a bad hire costs you money. In immigration, a bad hire can cost you your case — a misfiled form, a missed deadline, or advice from someone legally forbidden to give it can end in denial, removal proceedings, or a ban that follows you for years.
 
+## One Bad Hire Can Cost More Than the Case
+
+When you search **immigration lawyer vs notario**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 That is exactly what makes immigration the most scam-prone corner of American law. In Spanish-speaking communities, "notarios" advertise immigration services out of storefronts — and in Latin America a *notario público* is a powerful legal official, so the title carries trust it does not deserve here. The FTC and state attorneys general have warned about this for years: in the US, a notary public cannot give legal advice, cannot represent you before USCIS or an immigration judge, and in many states it is outright illegal for them to charge for immigration form preparation.
 
 This guide shows you how to tell a real immigration attorney from the lookalikes, what fair fees actually look like in 2026, and the exact questions that expose the fakes — before you sign anything.

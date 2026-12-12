@@ -13,6 +13,11 @@ keywords:
 
 A dog bite is over in seconds, but the decisions you make in the next 72 hours can decide whether your medical bills get paid or land on you. Knowing what to do after a dog bite is not just about first aid — it is about evidence, deadlines, and insurance moves that most victims only learn about after they have already made the expensive mistake. This checklist covers all three, in the order that matters: stop the bleeding, lock down proof, get the right medical paper trail, and only then talk to anyone about money.
 
+## Do This Before the Evidence Disappears
+
+If you are looking up **what to do after a dog bite injury in bethlehem**, timing matters. Preserve evidence, document losses, watch every deadline, and avoid statements or signatures you do not understand until you know your options.
+
+
 The core idea is simple. Insurers do not pay for pain they cannot see on paper. Every step below creates a piece of paper — a photo, a report, a bill, a written timeline — that turns a "he said, she said" bite into a documented claim.
 
 ![Dog sitting calmly outdoors after a walk — what to do after a dog bite](https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1200&q=80&auto=format&fit=crop)

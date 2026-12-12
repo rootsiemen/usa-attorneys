@@ -83,6 +83,10 @@ export default async function BlogIndexPage() {
             what to do when trouble hits — explained in plain English by{" "}
             {SITE_NAME}.
           </p>
+          <p>
+            <strong>Read this before you sign, settle, or hire.</strong> One
+            wrong number, clause, or deadline can change everything.
+          </p>
         </div>
       </section>
 

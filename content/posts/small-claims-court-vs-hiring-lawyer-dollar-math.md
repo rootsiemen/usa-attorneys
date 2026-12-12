@@ -12,6 +12,11 @@ keywords:
 
 Your contractor walked off the job with $6,800 of your deposit. Your former landlord kept the security deposit over "cleaning fees" that don't exist. A client owes you $9,500 and stopped answering the phone. The injury is real, the amount is real — and the first question everyone asks is the wrong one. They ask "do I have a case?" The question that actually decides what happens next is **"does the math work?"**
 
+## Before You Choose, Run Both Numbers
+
+For **hiring a lawyer for small claims court**, the cheaper route on day one is not always cheaper at the end. Compare total cost, time, risk, and what each path forces you to give up.
+
+
 Because here is the uncomfortable arithmetic of American civil justice: a lawyer who bills $300 an hour and spends 25 hours on your $6,800 dispute has just turned your winning case into a net loss. You can be completely right and still lose money. Small claims court exists precisely for this gap — but it has its own traps, limits, and arithmetic. This guide works the numbers so you can decide in an hour instead of learning them over six months of bills.
 
 

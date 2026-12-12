@@ -15,6 +15,11 @@ keywords:
 
 Type "attorney maryland" into a search engine and you get what every directory gives you: names, headshots, star ratings — everything except the one thing you actually need, which is a number. So here is the number, up front. A lawyer in Maryland typically charges **$175 to $550 per hour** in 2026, with the spread driven less by the lawyer's talent than by two things: what part of Maryland you are standing in, and what kind of trouble you are in. Flat fees cover most routine work: an uncontested divorce runs $1,000 to $2,500 plus filing fees, a first-offense DUI defense $2,000 to $5,000, a simple will $300 to $1,000, and a residential real estate settlement $750 to $1,500 when you hire your own attorney.
 
+## Before You Pay a Maryland Lawyer, Read This
+
+The headline price for **how much is an attorney** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 Maryland also has one legal rule that quietly reprices every injury case in the state — contributory negligence — and we will get to it, because it explains why Maryland injury lawyers screen cases the way they do and why the fee conversation here is different from almost every other state. First, the table the directories never show you.
 
 

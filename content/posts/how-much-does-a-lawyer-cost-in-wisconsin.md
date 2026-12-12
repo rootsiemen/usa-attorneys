@@ -16,6 +16,11 @@ keywords:
 
 Wisconsin lawyers advertise experience, results, and free consultations — everything except a price. So here is the price, up front. A lawyer in Wisconsin typically charges **$175 to $400 per hour** in 2026. Clio's billing data puts the statewide average at **$287 per hour**, well under the $362 national average, with Milwaukee and Madison at the top of the range and the Northwoods and Driftless markets at the bottom. Flat fees carry most routine work: a first-offense OWI defense commonly runs $1,500 to $3,500, an uncontested divorce $1,000 to $2,500 plus filing fees, a simple will $300 to $900, and an LLC formation $500 to $1,500 plus the state's $130 online filing fee.
 
+## Before You Pay a Wisconsin Lawyer, Read This
+
+The headline price for **how much is a attorney** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 Wisconsin also writes two of its fee rules into statute in ways that quietly save residents money: a hard 20% cap on workers compensation attorney fees, and a small claims system generous enough to route thousands of disputes around lawyers entirely — a ceiling that rises again on January 1, 2027. Both are worked out below, with the arithmetic shown.
 
 ![Lady Justice statue holding the scales of justice — how much a lawyer costs in Wisconsin](https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1200&q=80&auto=format&fit=crop)

@@ -58,6 +58,10 @@ export default function TermsPage() {
             Terms of <em>Service</em>
           </h1>
           <p>Last updated: October 16, 2026</p>
+          <p>
+            <strong>Read this before you rely on any listing.</strong> One
+            detail below decides what this directory can and cannot do.
+          </p>
         </div>
       </section>
       <section className="section">

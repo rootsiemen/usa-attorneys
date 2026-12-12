@@ -13,6 +13,11 @@ keywords:
 
 Ask five people how long their divorce took and you will get five answers: "six weeks," "nine months," "three years." They are all telling the truth — because divorce timelines are not set by a single rule. They are set by your state's mandatory waiting period, whether you and your spouse can agree on anything, how many assets and custody questions need valuing, and how busy your county's family court docket is.
 
+## The Delay That Can Quietly Hurt Your Divorce Case
+
+Average timelines for **average time to divorce** hide the part that matters: your state deadline, court backlog, missing documents, and whether the other side is cooperating. Check the deadline first, then plan around the stages below.
+
+
 The national picture: an uncontested divorce with no children and no property disputes typically finalizes in **1 to 3 months**. A contested divorce with custody or asset fights averages **9 to 14 months**. A high-conflict divorce that goes to trial can run **18 to 36 months** — and cost ten to twenty times what the uncontested version costs. The same legal system produces all three outcomes. The difference is the facts of the case, not the law.
 
 This guide walks through the divorce process month by month, with the timeframes attorneys actually see, the state waiting periods that set a hard floor on how fast you can finish, and the math on what delays really cost. For the money side, see [How Much Does a Divorce Attorney Cost in 2026](/blog/how-much-does-divorce-attorney-cost-2026). For mediation vs. fighting it out, see [Divorce Mediation vs. Litigation: The Cost Math](/blog/divorce-mediation-vs-litigation-cost-math). For finding the right lawyer, see our [divorce attorney](/divorce-attorney) practice-area page.

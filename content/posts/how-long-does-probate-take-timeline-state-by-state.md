@@ -14,6 +14,11 @@ keywords:
 
 Ask three families how long probate took and you will hear three different answers: "four months," "fourteen months," "we are still waiting after two years." All three are telling the truth. Probate timelines are not set by one national rule. They are set by your state's creditor-claim window, whether the will is contested, how many assets need valuing, and how backlogged your county's probate court is.
 
+## One Missed Deadline Can Change Everything
+
+Average timelines for **how long does probate take** hide the part that matters: your state deadline, court backlog, missing documents, and whether the other side is cooperating. Check the deadline first, then plan around the stages below.
+
+
 The national picture: a simple, uncontested probate with a valid will and cooperative heirs typically closes in **6 to 9 months**. An average estate with real estate and a few creditor claims takes **9 to 18 months**. A contested estate, or one with a business, out-of-state property, or missing heirs, can run **18 to 36 months** — and every extra month costs real money in mortgage payments, taxes, insurance, and attorney time. The same court system produces all three outcomes. The difference is the facts of the estate, not the law.
 
 This guide walks through probate month by month, with the state deadlines that set a hard floor on how fast you can finish, the math on what delays really cost, and the shortcuts that let some estates skip probate entirely. For the money side, see [Probate Attorney Fees, State by State](/blog/probate-attorney-fees-state-by-state-cost-math). For avoiding probate in the first place, see [Estate Planning Attorney Fees: Will vs. Trust](/blog/estate-planning-attorney-fees-will-vs-trust-cost-math). For finding the right lawyer, see our [estate planning attorney](/estate-planning-attorney) practice-area page.

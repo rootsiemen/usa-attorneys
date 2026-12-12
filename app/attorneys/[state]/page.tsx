@@ -387,6 +387,10 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
             issue below — each guide explains what {state.region} lawyers do,
             what they charge, and the questions to ask before you hire.
           </p>
+          <p>
+            <strong>One wrong {state.name} lawyer can cost you thousands.</strong>{" "}
+            Compare fees, deadlines, and experience before you sign anything.
+          </p>
         </div>
       </section>
 

@@ -13,6 +13,11 @@ keywords:
 
 Most guides on how to choose an estate planning attorney give you a list of questions and wish you luck. That is the wrong tool for the job. Questions without a scoring system produce vibes, not decisions — and three consultations later, every attorney blurs into the same polite person in a conference room. You need a way to compare them side by side, on the record, before you hand over a few thousand dollars and the legal future of your family.
 
+## One Bad Hire Can Cost More Than the Case
+
+When you search **how to choose an estate planning attorney**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 So here is a different approach: a 100-point scorecard. Interview two or three attorneys, score each one on the same nine categories, and hire the highest total. The scorecard catches the things a gut feeling misses — the firm that quotes a trust but never funds it, the "estate planning" practice that is really 10% of a generalist's week, the flat fee that quietly excludes the only work that matters. Use it exactly as written, and the choice mostly makes itself.
 
 ![Signing estate planning documents with a pen — how to choose an estate planning attorney](https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80&auto=format&fit=crop)

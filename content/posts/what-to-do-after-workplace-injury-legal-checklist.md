@@ -13,6 +13,11 @@ keywords:
 
 A work injury sets two clocks running at once. The first clock is medical — get hurt badly and you need a doctor now. The second clock is legal, and it's the one that bankrupts people: **report deadlines as short as a few days**, a claim form your employer is supposed to hand you (but sometimes "forgets"), and a benefit formula that pays less than your paycheck by design.
 
+## Do This Before the Evidence Disappears
+
+If you are looking up **legal steps after a work injury**, timing matters. Preserve evidence, document losses, watch every deadline, and avoid statements or signatures you do not understand until you know your options.
+
+
 Workers' compensation exists in all 50 states. The system pays for medical treatment and part of your lost wages when you're injured on the job, no lawsuit required. But "no lawsuit required" doesn't mean "automatic." Claims get denied every day — for late reporting, for gaps in medical treatment, for injuries described the wrong way on the wrong form. This checklist walks you through the first 30 days, day by day, so your claim survives the scrutiny it's going to get.
 
 

@@ -13,6 +13,11 @@ keywords:
 
 Every year, thousands of clients reach the same uncomfortable conclusion halfway through a case: the lawyer they hired is not the lawyer they need. Calls go unanswered for weeks. Strategy is never explained. Deadlines arrive as surprises. And then comes the question that keeps unhappy clients stuck for months — if I fire my lawyer now, will I lose my case, and will I end up paying two lawyers for one case?
 
+## Firing Your Lawyer Wrong Can Cost You Twice
+
+When you search **switching lawyers mid case**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 The short answer: you can fire your lawyer at any time, for any reason, and the right to do so cannot be signed away in any [retainer agreement](/blog/retainer-agreement-clauses-to-read-before-signing). But the exit is a process, not a moment — and handled badly, it costs you weeks, a second retainer, and in rare cases a judge's refusal at the worst possible time. Handled well, it costs you almost nothing extra. This guide covers the switching math, the timing windows, and the exact sequence to follow.
 
 

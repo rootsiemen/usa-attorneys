@@ -12,6 +12,11 @@ keywords:
 
 If a drunk driver hit you, your case is not a normal car accident claim. The driver made a choice — to drink, then to drive — and the law treats that choice as a separate, punishable wrong. That one fact changes everything about what your case is worth: liability is rarely disputed, punitive damages enter the picture, and a bar or restaurant that overserved the driver can become a second defendant. The short answer: published settlement guides put the typical drunk-driving injury settlement between **$50,000 and $125,000**, with severe-injury cases regularly passing **$500,000** and wrongful-death cases reaching into the millions — and the cases at the top of those ranges almost always have punitive damages, a dram shop claim, or both stacked on top of the ordinary medical-bill math.
 
+## Your First Hit By A Drunk Driver Offer Is Probably Not the Full Story
+
+For **hit by a drunk driver settlement 2026**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 ![A car driving on a highway at dusk, the kind of road where impaired-driving crashes happen](https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&q=80&auto=format&fit=crop)
 
 ## The Short Answer: What Is a Drunk Driver Settlement Worth?

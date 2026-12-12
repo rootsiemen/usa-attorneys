@@ -15,6 +15,11 @@ keywords:
 
 Ask ten divorced people what their [divorce attorney](/divorce-attorney) cost and you'll get ten wildly different answers — anywhere from a few hundred dollars to well over $50,000. That's because "divorce" isn't one product. An uncontested divorce where both spouses agree on everything is a paperwork exercise; a contested custody battle is closer to full-scale litigation.
 
+## Before You Pay a Divorce Lawyer, Read This
+
+The headline price for **how much does divorce attorney cost 2026** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 So, how much does a divorce lawyer cost in 2026? This guide breaks down the divorce lawyer cost in full — what lawyers actually charge, what drives costs up or down, and how to keep your divorce as affordable as possible without getting a bad outcome.
 
 

@@ -13,6 +13,11 @@ keywords:
 
 Learning how to choose a workers compensation attorney is not about finding the loudest billboard or the firm with the most five-star reviews. It is about finding the lawyer whose daily work matches your exact problem: a denied claim, a low impairment rating, a doctor the insurer picked, or a settlement offer that arrived before your treatment finished. Workers compensation is its own system, with its own judges, doctors, deadlines, and fee rules, and a general personal injury lawyer who handles one workers comp case a year is playing a different game from a lawyer who appears before workers comp judges every week.
 
+## One Bad Hire Can Cost More Than the Case
+
+When you search **how to choose workers compensation attorney**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 The difference shows up in money, not just comfort. A lawyer who knows how to challenge an impairment rating or force an independent medical review can turn a $25,000 offer into a $60,000 settlement. A lawyer who misses a filing deadline, lets the insurer's doctor frame your injury, or takes a fee on benefits you would have received anyway can leave you worse off than if you had waited. This guide gives you something most "how to choose" articles do not: a scoring system you can use in the consultation room, real fee-cap numbers by state, and worked math so you can compare two lawyers on the net amount that reaches you, not on their sales pitch.
 
 ![Construction workers on a job site wearing hard hats — choosing a workers compensation attorney](https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80&auto=format&fit=crop)

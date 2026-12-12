@@ -448,6 +448,13 @@ export default async function PracticePage({
             {p.title} <em>Near You</em>
           </h1>
           <p>{p.directAnswer}</p>
+          <p>
+            <strong>
+              Hiring the wrong {p.shortTitle.toLowerCase()} can cost more
+              than the case.
+            </strong>{" "}
+            Check the fees, deadlines, and questions below before you sign.
+          </p>
           {p.lastUpdated && (
             <p className="contacts-sub">Last updated: {p.lastUpdated}</p>
           )}

@@ -13,6 +13,11 @@ keywords:
 
 A DUI arrest puts two clocks on you at once: a criminal case in court, and a separate license action at the DMV that moves on its own deadline — often just 7 to 30 days, depending on the state. Most people hire the first [DUI attorney](/dui-attorney) whose ad they see, or the cheapest one. Both are mistakes, and both are expensive in ways that don't show up until months later.
 
+## One Bad Hire Can Cost More Than the Case
+
+When you search **site:duiattorneyadvisor.com**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 Here's the uncomfortable truth about DUI defense: it is the most local practice in criminal law. The same blood-alcohol reading, the same traffic stop, the same prior record can produce a dismissal in one county and a conviction with jail time in the next. The difference is rarely the law on the books. It's the courtroom — the judge's habits, the prosecutor's offer patterns, and whether your attorney has stood in front of both of them a hundred times before.
 
 So forget the billboards. Choose your DUI attorney with the local-court test below.

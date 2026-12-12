@@ -13,6 +13,11 @@ keywords:
 
 Most divorcing couples face one fork in the road that matters more than any other: negotiate your way out (mediation) or let a judge decide (litigation and trial). Everything else — which [divorce attorney](/divorce-attorney) you hire, how long it takes, what it costs — flows downstream from that single choice.
 
+## The Cheaper Divorce Route Is Not Always the Cheaper Outcome
+
+The headline price for **is mediation cheaper than divorce** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 The price difference is staggering. Mediation typically costs a couple **$3,000–$7,000 total**, split between both spouses. A litigated divorce that reaches trial runs **$20,000–$50,000+ per spouse**. That's a 5x to 15x multiplier for the same divorce — same house, same kids, same retirement accounts — just because of the path you picked.
 
 But cheaper isn't always better, and trial isn't always a waste. This guide does the math both ways so you can see exactly what each path costs, how long each takes, where mediation fails, and when paying for trial is the smart move.

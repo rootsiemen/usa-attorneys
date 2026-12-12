@@ -13,6 +13,11 @@ keywords:
 
 An oil rig is not a factory floor with an ocean view. It is a moving steel island where a dropped wrench can kill, a crane swing can crush a leg, and the nearest hospital is a helicopter ride away. When a rig worker gets hurt, the question is not just "how bad is it" — it is which law pays for it. And **oil rig injury compensation** works nothing like a normal workers' comp claim, because for most rig workers the Jones Act replaces workers' comp entirely, and it pays more — if you protect the claim in the first 30 days.
 
+## The First Mistake After an Oil Rig Injury Can Cost You
+
+If you are looking up **legal guidance for oil rig injuries**, timing matters. Preserve evidence, document losses, watch every deadline, and avoid statements or signatures you do not understand until you know your options.
+
+
 Here is the number that frames everything else: a roughneck earning $1,500 a week who misses six months of work loses $39,000 in wages alone, before a single medical bill. Under the Jones Act, that lost income is recoverable in full — past and future — plus medical costs, pain and suffering, and, in the right case, punitive damages. Under ordinary workers' comp, most of that would be capped or gone. The difference between those two outcomes is decided by what you do, say, and sign in the month after the injury. This checklist runs in order.
 
 ![Offshore oil rig platform at sea — oil rig injury compensation under the Jones Act](https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&q=80&auto=format&fit=crop)

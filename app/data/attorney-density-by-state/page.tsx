@@ -118,6 +118,7 @@ export default function AttorneyDensityPage() {
             uneven. Texas holds 85 listings, and entire specialties exist in
             only two or three states.
           </p>
+          <p><strong>The state with the most lawyers is not always the easiest place to find one.</strong> The per-person ranking below tells a different story.</p>
         </div>
       </section>
 

@@ -12,6 +12,11 @@ keywords:
 
 You slipped on a wet grocery aisle, a broken sidewalk, or a restaurant floor that nobody mopped — and now the medical bills are stacking up while an insurance adjuster offers you a number that feels insultingly low. The average slip and fall settlement in the United States sits around $15,000 to $45,000 for minor injuries, but that single range hides the real story: the median settlement is roughly $60,000, the mean is close to $250,000, and the gap between those two numbers is exactly where your case will be won or lost.
 
+## Before You Accept a Slip And Fall Settlement, Read This
+
+For **average slip and fall settlement amounts**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 This guide breaks down what slip and fall cases actually pay in 2026 — by injury type, by where you fell, and by the one factor most injured people never see coming: whether you can prove the property owner knew about the hazard before you hit the floor.
 
 ![Grocery store produce aisle where slip and fall accidents commonly happen](https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80&auto=format&fit=crop)

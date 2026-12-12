@@ -12,6 +12,11 @@ keywords:
 
 Probate is the one legal bill where the price is written into the law itself. In some states, a statute dictates exactly what the attorney earns down to the dollar. In others, the attorney names a price and the judge nods along. And the number the fee is calculated on — the estate's gross value, not its equity — surprises almost every family that inherits a mortgaged house.
 
+## The Probate Fee Question Most Clients Forget to Ask
+
+The headline price for **estate attorney fees** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 Most families discover all of this after the fact, staring at a $26,000 legal bill on a $500,000 estate that had almost no cash in it. This guide runs the math before you sign anything: how probate attorneys price their work, what the statutes say in the five biggest states, what the same estate costs in each, and the legal shortcuts that can skip probate entirely.
 
 

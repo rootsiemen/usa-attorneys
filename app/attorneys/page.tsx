@@ -70,6 +70,10 @@ export default async function AttorneysIndexPage() {
             state to find attorneys who practice where you live — plus
             plain-English guides on fees and what to ask before you hire.
           </p>
+          <p>
+            <strong>One wrong lawyer can cost you thousands.</strong> Start
+            with your state, then compare fees and experience.
+          </p>
           {attorneyCount > 0 && (
             <p className="center" style={{ marginTop: 12 }}>
               <strong>{attorneyCount}</strong> attorney

@@ -12,6 +12,11 @@ keywords:
 
 The average motorcycle accident settlement sits far above the average car accident settlement for the same injury — and that gap is the whole story. Published settlement databases put the average motorcycle accident settlement around $73,700, with a median near $49,000, and most non-catastrophic cases landing somewhere between $10,000 and $100,000. But that single number hides a spread so wide it is almost useless on its own: a road-rash case can settle for $5,000, while a spinal cord injury can settle for $5,000,000 or more. What actually decides where your case lands is not one number but five moving parts — injury severity, medical costs, lost income, the at-fault driver's policy limits, and a factor car accident victims almost never face: the bias against riders.
 
+## Your First Motorcycle Accident Offer Is Probably Not the Full Story
+
+For **average motorcycle accident settlement california**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 Motorcyclists are roughly 24 times more likely to die in a crash per mile traveled than passenger car occupants, according to National Highway Traffic Safety Administration data, and about five times more likely to be injured. That severity is why motorcycle settlements run roughly two to three times higher than equivalent car crashes. It is also why insurers fight these claims harder. This guide works through the real math — the ranges by injury, the multiplier method, the first-offer discount, and the policy-limit ceiling that quietly caps most cases.
 
 ![Motorcyclist riding on an open highway](https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1200&q=80&auto=format&fit=crop)

@@ -13,6 +13,11 @@ keywords:
 
 Learning how to choose a criminal defense attorney in California is harder than it should be, because almost everything you find online is written by the firms competing for your case. Every firm claims decades of experience, aggressive representation, and free consultations — and none of that tells you whether the lawyer in front of you is the right one for your charge, your courthouse, and your budget. This guide fixes that with a different approach: a scored checklist you can run in a single afternoon, California-specific deadlines and fee math, and the red flags that should end a consultation on the spot.
 
+## One Bad Hire Can Cost More Than the Case
+
+When you search **how to choose a criminal defense attorney**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 ![Wooden gavel resting on a sound block in a courtroom](https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80&auto=format&fit=crop)
 
 ## Why California Makes This Choice Different

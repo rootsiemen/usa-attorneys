@@ -66,6 +66,10 @@ export default function ToolsHubPage() {
             start from — and show every step of the math. No sign-up, no email
             required. Every result is an estimate, not legal advice.
           </p>
+          <p>
+            <strong>Your first offer is probably not the full story.</strong>{" "}
+            Check the math before you accept, reject, or sign.
+          </p>
         </div>
       </section>
 

@@ -98,6 +98,10 @@ export function ToolPage({
           </nav>
           <h1>{h1}</h1>
           <p>{heroAnswer}</p>
+          <p>
+            <strong>One wrong number can cost you thousands.</strong> Run
+            the estimate before you accept an offer or sign anything.
+          </p>
         </div>
       </section>
 

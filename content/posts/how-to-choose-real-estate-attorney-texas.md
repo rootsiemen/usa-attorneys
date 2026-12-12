@@ -13,6 +13,11 @@ keywords:
 
 Learning how to choose a real estate attorney in Texas is harder than it should be, because Texas is unusual: unlike New York or Georgia, Texas does not require an attorney at closing. Most Texas closings run through a title company, so buyers and sellers often discover they need a lawyer only when something goes wrong — a title defect, a contract dispute, a survey that does not match the fence line. By then, the cheapest option is gone and the clock is ticking. This guide fixes that with a method instead of a generic checklist: a 5-point scorecard you can apply to any attorney in 20 minutes, a 3-quote comparison, and real dollar math on a typical Texas closing so you can see exactly what the fee buys.
 
+## Hiring a Real Estate Attorney Texas? Ask This Before You Sign
+
+When you search **who picks the closing attorney**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 ![Signing real estate closing documents at a table](https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80&auto=format&fit=crop)
 
 ## Why Texas Makes This Choice Different

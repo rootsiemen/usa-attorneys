@@ -13,6 +13,11 @@ keywords:
 
 Nobody at the warehouse sits around calculating their injury settlement the way they calculate their paycheck — until the injury happens, and then the first question is always the same: "So... how much do I actually get?" The answer frustrates people, because a [workers' compensation attorney](/workers-compensation-attorney) will tell you there is no single number. But that's not the same as saying there's no logic. Workers' comp runs on formulas, and once you see the formulas, the mystery number stops looking like a lottery ticket and starts looking like a math problem. A math problem you can actually check someone's work on.
 
+## Before You Accept a Workers Compensation Settlement, Read This
+
+For **how are workers comp settlements calculated**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 
 ![Engineer wearing a hard hat at a work site — workers' compensation settlement payouts](https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop)
 

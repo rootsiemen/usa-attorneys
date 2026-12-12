@@ -13,6 +13,11 @@ keywords:
 
 Two men get hurt on the same stretch of Gulf water on the same day. One is a deckhand on a supply boat. The other is a longshoreman unloading that boat at the dock. Both break a leg, both miss eight months of work, both rack up roughly $90,000 in medical bills. The deckhand's case settles for around $650,000. The longshoreman's claim pays roughly $180,000 — and most of it is not a settlement at all, it is scheduled benefits. Same injury, same water, same day: a gap of nearly half a million dollars. The difference is not the injury. It is the law that covers each man — and **Jones Act settlement amounts** are calculated by a completely different formula than LHWCA benefits.
 
+## The JONES Act Vs Lhwca Offshore Injury Number Most People Get Wrong
+
+For **jones act settlement**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 That fork is the single most expensive misunderstanding in offshore injury law. Workers who file under the wrong law leave money on the table; workers who wait to find out which law applies often miss the evidence window that proves it. This article runs the math both ways, side by side, with real numbers, so you can see which track you are on before an adjuster tells you.
 
 ![Cargo ship and offshore supply vessel at sea — Jones Act settlement amounts for offshore injuries](https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1200&q=80&auto=format&fit=crop)

@@ -13,6 +13,11 @@ keywords:
 
 Ask ten people how long a personal injury case takes and you will get ten answers: "six weeks," "a year," "my cousin waited three." The truth is that almost every case follows the same sequence of phases, and the phases — not the people — decide the calendar. A straightforward soft-tissue car crash claim usually resolves in **5 to 9 months**. A disputed-liability case with surgery typically runs **12 to 24 months**. And a case that goes all the way to a jury verdict can take **2 to 4 years**.
 
+## Before You Accept a Personal Injury Settlement, Read This
+
+For **personal injury lawsuit timeline**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 This guide walks through each phase month by month, with the timeframes attorneys actually see, the math on what delays cost, and what makes a case move faster or stall. For the money side — how contingency fees slice your settlement — see [Personal Injury Lawyer Contingency Fee Math](/blog/personal-injury-lawyer-contingency-fee-math). For choosing who runs this timeline for you, see [How to Choose a Personal Injury Lawyer](/blog/how-to-choose-personal-injury-lawyer).
 
 

@@ -13,6 +13,11 @@ keywords:
 
 A fully loaded semi weighs 80,000 pounds. When it hits your car, the crash is not just bigger — it runs on a different clock. The trucking company can have a rapid-response team at the scene within hours, and the electronic evidence that proves what happened can be overwritten in weeks. That is why **what to do after a truck accident** is a question with a deadline attached to every answer. Roughly 500,000 crashes involving large trucks happen in the United States every year, and about 5,000 of them are fatal. The people who recover the most are rarely the ones with the worst injuries — they are the ones who did the right things in the first 72 hours.
 
+## Do This Before the Evidence Disappears
+
+If you are looking up **steps after a truck accident**, timing matters. Preserve evidence, document losses, watch every deadline, and avoid statements or signatures you do not understand until you know your options.
+
+
 This checklist runs in order: the first 10 minutes, the scene, the medical visit, the evidence that disappears, and the three days that follow. Print it, save it, and if you are reading this after a crash, start at the step that matches where you are right now.
 
 ![Semi truck on a highway at dusk after a truck accident](https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&q=80&auto=format&fit=crop)

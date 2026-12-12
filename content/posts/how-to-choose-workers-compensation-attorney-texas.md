@@ -14,6 +14,11 @@ keywords:
 
 Learning how to choose a workers compensation attorney in Texas starts with a question no generic "how to choose a lawyer" guide asks, because in 49 states it does not exist: does your employer even carry workers compensation insurance? Texas is the only state in the country where private employers are not required to carry it. That single fact splits every Texas workplace injury into two completely different legal worlds, and hiring the right lawyer means first finding out which world your case lives in. Pick the wrong kind of lawyer and you can end up with a DWC specialist handling a civil negligence lawsuit, or a personal injury trial lawyer fumbling through a Division of Workers' Compensation (DWC) dispute process they have never used.
 
+## Hiring a Workers Compensation Attorney Texas? Ask This Before You Sign
+
+When you search **nonsubscriber workers comp lawyer**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 This guide gives you the fork first, then the lawyer for each branch: how to find out your employer's status in one phone call, what each track pays and costs, the fee math on both sides, and the exact questions that separate a Texas DWC regular from a lawyer who is learning your system on your claim. If you only remember one thing, remember this: in Texas, you do not hire "a workers comp lawyer." You hire a DWC lawyer or a non-subscriber trial lawyer, and those are different hires.
 
 ![Construction workers on a Texas job site wearing hard hats and safety vests](https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80&auto=format&fit=crop)

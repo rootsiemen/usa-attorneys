@@ -15,6 +15,11 @@ keywords:
 
 Kansas attorneys charge some of the most reasonable legal rates in the country — and almost nobody in Kansas knows what those rates are supposed to be, because Kansas law firms advertise services, not prices. So here is the statewide picture for 2026. A lawyer in Kansas typically charges **$150 to $350 per hour**, with Wichita, Topeka, and Lawrence clustered at the lower half and the Kansas City suburbs (Overland Park, Olathe, Lenexa) at the top. Flat fees carry most routine work: a first-offense DUI defense commonly runs $2,000 to $6,000, an uncontested divorce $1,200 to $2,500 plus filing fees, a simple will $250 to $750, and an LLC formation $500 to $1,200 plus the state filing fee.
 
+## Before You Pay a Kansas Lawyer, Read This
+
+The headline price for **average cost of attorney** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 Kansas also has two rules that change legal math in ways most residents never learn until they are inside a case: a hard statutory cap on workers compensation attorney fees, and a $4,000 ceiling on small claims that routes thousands of disputes away from lawyers entirely. Both are covered below, with the numbers worked out.
 
 

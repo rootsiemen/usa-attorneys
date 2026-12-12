@@ -13,6 +13,11 @@ keywords:
 
 A fully loaded semi weighs 80,000 pounds. Your sedan weighs about 4,000. That 20-to-1 weight gap is the whole story of truck accident settlements — it is why the same crash that would be a fender-bender between two cars becomes a six-figure injury case when one vehicle is an 18-wheeler, and why the **average truck accident settlement** sits far above the average car accident settlement. The most commonly cited national figure, drawn from more than 400 truck cases resolved between 2021 and 2024, puts the average at **$103,654** — with a median of only about **$30,000**. That gap between average and median tells you everything: a small number of catastrophic cases pulls the average way up, while most cases settle far lower.
 
+## The Truck Accident Number Most People Get Wrong
+
+For **18 wheeler lawsuit settlements**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 So "what's the average" is the wrong first question. The right one is: what does the math look like for *your* injury, *your* medical bills, and *your* state's rules? This guide runs that math — by injury type, with real published figures and worked examples — so you can tell a fair offer from a lowball before you sign anything.
 
 ![Semi truck driving on a highway at dusk — average truck accident settlement](https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&q=80&auto=format&fit=crop)

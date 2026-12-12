@@ -14,6 +14,11 @@ keywords:
 
 If you're wondering what an [immigration attorney](/immigration-attorney) costs, the honest answer is: it depends entirely on what you're asking them to do. Helping a U.S. citizen petition for a spouse is a paperwork job worth a few thousand dollars. Defending someone in removal proceedings in front of an immigration judge is months of litigation that can cost five figures. Both are "immigration cases." They're priced like different planets.
 
+## The Immigration Fee Question Most Clients Forget to Ask
+
+The headline price for **deportation defense lawyer cost** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 This guide breaks down what immigration lawyers actually charge in 2026, the USCIS filing fees you'll pay on top of legal fees, and what three real immigration bills looked like line by line.
 
 

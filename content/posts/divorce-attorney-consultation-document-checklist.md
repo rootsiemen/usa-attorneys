@@ -13,6 +13,11 @@ keywords:
 
 Your first meeting with a [divorce attorney](/divorce-attorney) usually runs one of two ways. Version one: you walk in with a tote bag of unsorted paperwork, spend 90 minutes verbally reconstructing your financial life from memory, and leave with a vague quote. Version two: you hand over eight organized folders, the lawyer spots your leverage points in 20 minutes, and the meeting is spent on strategy — how your case will actually play out.
 
+## Walk Into a Divorce Consultation Without These and Pay More
+
+When you search **divorce consultation checklist**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 Both versions can cost you money. Only one earns it back.
 
 

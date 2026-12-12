@@ -13,6 +13,11 @@ keywords:
 
 A construction accident settlement is usually two claims wearing one name — and most injured workers only ever file the first one. The first claim is workers' compensation: fast, no-fault, and capped. It pays your medical bills and roughly two-thirds of your wages, and that is where it stops. The second claim is the third-party lawsuit — against the general contractor, a subcontractor, the property owner, or the company that made the defective equipment — and it is the one that pays for pain and suffering, the full value of your lost earning capacity, and, in the worst cases, punitive damages. The same injury can be worth $85,000 on the comp track alone and $650,000 once the third-party claim is added. That gap is not a rounding error. It is the whole case.
 
+## Before You Accept a Construction Accident Settlement, Read This
+
+For **construction accident settlement third party lawsuit math**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 Construction remains the most dangerous work in America. In 2023, 1,075 construction workers died on the job — the highest number since 2011 and nearly one in five workplace deaths nationwide, according to the Bureau of Labor Statistics. OSHA's "Fatal Four" — falls, struck-by, caught-in/between, and electrocution — cause nearly 60% of those deaths. Non-fatal injuries are far more common: BLS data puts the construction injury rate at roughly 2.4 recordable cases per 100 full-time workers, and the average employer-paid cost of a single construction injury runs about $42,000. Yet those averages hide the real story, because a construction accident settlement is decided less by the injury itself than by *who* caused it and *which* legal track you are on. This guide works through the side-by-side math, the five parties who can be sued beyond your employer, and the three deadlines that quietly kill third-party claims.
 
 ![Construction site with tower crane and workers in safety gear](https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80&auto=format&fit=crop)

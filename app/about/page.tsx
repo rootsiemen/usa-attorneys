@@ -62,6 +62,10 @@ export default function AboutPage() {
             A free, independent directory connecting Americans with qualified
             attorneys in every state.
           </p>
+          <p>
+            <strong>One wrong lawyer can cost you thousands.</strong> We help
+            you compare before you call, hire, or sign.
+          </p>
         </div>
       </section>
       <section className="section">

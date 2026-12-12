@@ -13,6 +13,11 @@ keywords:
 
 A pedestrian accident settlement is the money a driver (or, more precisely, the driver's insurer) pays after a car hits someone on foot. It is one of the most lopsided negotiations in personal injury law: the person with no steel around them, no airbag, and no crumple zone is negotiating against a company whose entire business is paying less than a claim is worth. Understanding the numbers before you talk to an adjuster is the single biggest advantage you can give yourself.
 
+## Before You Accept a Pedestrian Accident Settlement, Read This
+
+For **average pedestrian injury settlement**, the first number you hear is rarely the whole calculation. Injury severity, medical bills, lost income, liability, liens, and policy limits can move the result — check the math before you accept or reject an offer.
+
+
 The reported national average for a pedestrian accident settlement is about **$67,511**, with a median closer to **$30,000**. That gap between the average and the median tells you almost everything about how these cases work: a small number of catastrophic cases drag the average far above what most people actually receive, while the typical claim — a fracture, a surgery, months of physical therapy — lands in the $50,000 to $150,000 band. The range below is not a promise. It is a map of what the same injury tends to be worth, and why two people hit in the same crosswalk can walk away with wildly different checks.
 
 ![Pedestrian crossing a busy city street at a marked crosswalk](https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80&auto=format&fit=crop)

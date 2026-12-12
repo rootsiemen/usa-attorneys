@@ -14,6 +14,11 @@ keywords:
 
 Real estate attorney fees for sale by owner deals are the most misunderstood number in a FSBO transaction — mostly because sellers compare the fee to the wrong thing. They compare it to zero ("I'm selling it myself, why would I pay a lawyer?") when the honest comparison is against the 5% to 6% commission they just decided not to pay, and against the cost of one contract mistake on the largest asset they own.
 
+## The Real Estate Fee Question Most Clients Forget to Ask
+
+The headline price for **real estate attorney fees for sale by owner** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 Here is the market context. In the National Association of Realtors' most recent profile of home buyers and sellers, for-sale-by-owner homes were about 6% of all sales, and the median FSBO home sold for $380,000 against $435,000 for agent-assisted sales. Some of that gap is property mix, not negotiating skill. But a pattern shows up in the data year after year: the sellers who lose money on FSBO rarely lose it on the listing price. They lose it on the paperwork — a botched disclosure, a dead earnest-money clause, a contract the buyer's lender rejects. That paperwork is exactly what the attorney fee buys. This guide prices it out, task by task, with real 2026 numbers.
 
 

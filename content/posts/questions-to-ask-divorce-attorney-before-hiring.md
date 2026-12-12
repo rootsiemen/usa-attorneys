@@ -13,6 +13,11 @@ keywords:
 
 A divorce is often the most expensive legal matter a person ever handles — and the most personal. Yet most people hire their [divorce attorney](/divorce-attorney) after a single 30-minute conversation, without knowing what the case will cost, how long it will take, or whether the lawyer's approach even matches their goals. A consultation is not a sales pitch. It is a job interview, and you are the one hiring.
 
+## One Bad Hire Can Cost More Than the Case
+
+When you search **questions to ask your divorce lawyer during your first meeting**, do not judge by the sales pitch. Ask about relevant experience, who will actually handle the work, total fees, communication, and what happens if you want to switch — then get the answers in writing.
+
+
 Bring this list to every consultation. Ask the same questions of two or three lawyers, write down the answers, and compare them side by side. The differences will tell you more than any review or referral ever could.
 
 ![Signing legal documents with a pen — questions to ask a divorce attorney before hiring](https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80&auto=format&fit=crop)

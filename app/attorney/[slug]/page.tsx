@@ -304,6 +304,10 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
               ) : (
                 <span className="badge-unclaimed">Unclaimed Profile</span>
               )}
+              <p style={{ margin: "10px 0 0", fontWeight: 600 }}>
+                Before you call {attorney.name}, ask the fee question most
+                clients forget: what will you actually keep or owe, in writing?
+              </p>
               <AttorneyRating
                 slug={attorney.slug}
                 adminStars={attorney.adminStars ?? 0}

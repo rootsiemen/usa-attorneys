@@ -63,6 +63,10 @@ export default function ListYourFirmPage() {
             practice area. Submit your details below and we&apos;ll add your
             free listing.
           </p>
+          <p>
+            <strong>Clients are searching before they call.</strong> Make
+            sure your firm is the one they find first.
+          </p>
         </div>
       </section>
 

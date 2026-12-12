@@ -12,6 +12,11 @@ keywords:
 
 You've seen the billboards. "No fee unless we win." It sounds like a free trial for legal help. It is not. A contingency fee is a financing arrangement, and like any financing arrangement, the fine print decides who actually walks away with the money — you or the law firm. This guide runs the real math so you can read a fee agreement the way a lender reads a loan.
 
+## One Contingency Clause Can Change Your Payout
+
+The headline price for **personal injury contingency fee** is only the starting point. Ask what is included, what triggers a higher fee, which costs are extra, and what you keep or owe in writing — before you sign anything.
+
+
 
 ![Calculator and forms used to estimate legal costs — personal injury contingency fee math](https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80&auto=format&fit=crop)
 

@@ -13,6 +13,11 @@ keywords:
 
 A remote worker workers compensation claim starts with a strange question: if your office is your kitchen table, where does "work" end and "home" begin? You tripped over a laptop cable during a Zoom call. You slipped on the stairs fetching a glass of water between meetings. You have spent six months typing at a dining-room chair and now your wrist is shot. In every one of these cases, the injury happened at home — and in every one, workers' compensation may still apply. The system does not care about the address on your injury. It cares about one test, and remote workers fail that test more often than office workers for one reason: nobody saw it happen.
 
+## One Wrong Assumption Can Cost You Thousands
+
+If you searched **remote worker workers comp claim home office injury guide**, start with the detail most guides bury: the deadline, the total cost, and the document that proves your position. The breakdown below shows what to check before you act.
+
+
 Workers' compensation covers medical treatment and part of your lost wages for injuries that arise out of and in the course of your employment. That rule is identical whether you work in a warehouse or a spare bedroom. What changes at home is the proof. There are no security cameras, no coworkers at the next desk, no sign-in sheet. The insurer's first move in a home-office claim is almost always the same: "Prove you were working." This guide shows you how — the gray-zone scenarios that decide real claims, the evidence that actually persuades adjusters, the denial reasons remote workers hit most, and the wage math underneath it all.
 
 ![A home office desk with a laptop — the setting of a remote worker workers compensation claim](https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1200&q=80&auto=format&fit=crop)
