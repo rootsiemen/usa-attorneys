@@ -18,6 +18,14 @@ export const TOOLS: ToolInfo[] = [
     practiceName: "Personal Injury Lawyer",
   },
   {
+    slug: "car-accident-settlement-loan-calculator",
+    name: "Car Accident Settlement Loan Calculator",
+    short:
+      "The real cost of a settlement cash advance: total repayment, funding cost, break-even settlement, and what you actually keep after fees and liens.",
+    practiceSlug: "personal-injury-lawyer",
+    practiceName: "Personal Injury Lawyer",
+  },
+  {
     slug: "personal-injury-settlement-calculator",
     name: "Personal Injury Settlement Calculator",
     short:
