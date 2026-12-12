@@ -18,6 +18,14 @@ export const TOOLS: ToolInfo[] = [
     practiceName: "Personal Injury Lawyer",
   },
   {
+    slug: "diminished-value-calculator",
+    name: "Diminished Value Calculator",
+    short:
+      "Your car was repaired. Its value wasn't. Run the insurer 17c formula against real post-repair market quotes and see a recommended claim range.",
+    practiceSlug: "personal-injury-lawyer",
+    practiceName: "Personal Injury Lawyer",
+  },
+  {
     slug: "car-accident-settlement-loan-calculator",
     name: "Car Accident Settlement Loan Calculator",
     short:
