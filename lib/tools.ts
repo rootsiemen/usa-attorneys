@@ -97,6 +97,30 @@ export const TOOLS: ToolInfo[] = [
     practiceSlug: "personal-injury-lawyer",
     practiceName: "Personal Injury Lawyer",
   },
+  {
+    slug: "mechanics-lien-deadline-calculator",
+    name: "Mechanics Lien Deadline Calculator",
+    short:
+      "Miss one date and the lien dies. Preliminary notice, recording, and enforcement deadlines in all 50 states + DC, with the statute behind every date.",
+    practiceSlug: "business-lawyer",
+    practiceName: "Business Lawyer",
+  },
+  {
+    slug: "final-paycheck-deadline-checker",
+    name: "Final Paycheck Deadline Checker",
+    short:
+      "Your last check has a legal deadline. Fired, laid off, or quit — check the final-pay date and unused PTO rule in all 50 states + DC.",
+    practiceSlug: "business-lawyer",
+    practiceName: "Business Lawyer",
+  },
+  {
+    slug: "sales-tax-nexus-checker",
+    name: "Sales Tax Nexus Checker",
+    short:
+      "Cross $100,000 in a state and you may owe sales tax there. Check economic nexus thresholds and marketplace rules for every state you ship to.",
+    practiceSlug: "business-lawyer",
+    practiceName: "Business Lawyer",
+  },
 ];
 
 export function getTool(slug: string): ToolInfo | undefined {
