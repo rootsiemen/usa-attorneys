@@ -214,6 +214,55 @@ export default async function HomePage() {
         </div>
       </div>
 
+      {/* ============ HIGH-INTEREST GUIDES ============ */}
+      <section className="section-light">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Read Before You Sign Anything</span>
+            <h2>One Wrong Number Can Cost You Thousands</h2>
+            <p>
+              Insurers count on you not knowing the math. Check the payout,
+              the fees, and the lawyer — before you sign or settle.
+            </p>
+          </div>
+          <div className="grid-3">
+            <Link
+              href="/tools/car-accident-settlement-calculator"
+              className="card"
+            >
+              <span className="card-eyebrow">Free Calculator</span>
+              <h3>What Is Your Injury Claim REALLY Worth?</h3>
+              <p>
+                Estimate your settlement range from your medical bills, lost
+                wages, and injury severity — before you talk to an insurer.
+              </p>
+              <span className="card-link">Calculate my estimate →</span>
+            </Link>
+            <Link
+              href="/blog/average-car-accident-settlement-2026"
+              className="card"
+            >
+              <span className="card-eyebrow">2026 Payout Guide</span>
+              <h3>Your First Settlement Offer Is Probably Too Low</h3>
+              <p>
+                See how car accident payouts change by injury type — and why
+                the first offer is rarely the full story.
+              </p>
+              <span className="card-link">See the payout math →</span>
+            </Link>
+            <Link href="/blog/how-to-choose-personal-injury-lawyer" className="card">
+              <span className="card-eyebrow">Hiring Checklist</span>
+              <h3>7 Questions That Expose a Bad Lawyer Before You Hire</h3>
+              <p>
+                Fees, experience, communication, and case strategy — the
+                questions that reveal weak experience, hidden fees, and poor communication.
+              </p>
+              <span className="card-link">Read the checklist →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ============ PRACTICE AREAS ============ */}
       <section className="section-light">
         <div className="container">
