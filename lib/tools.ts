@@ -26,6 +26,14 @@ export const TOOLS: ToolInfo[] = [
     practiceName: "Personal Injury Lawyer",
   },
   {
+    slug: "attorney-fee-calculator",
+    name: "Attorney Fee Calculator",
+    short:
+      "Your settlement is $100,000 — your check won't be. See the contingency fee, case costs, liens, total deductions, and the net you actually keep, including the gross-vs-net fee clause.",
+    practiceSlug: "personal-injury-lawyer",
+    practiceName: "Personal Injury Lawyer",
+  },
+  {
     slug: "personal-injury-settlement-calculator",
     name: "Personal Injury Settlement Calculator",
     short:
