@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
           <h1>
             Privacy <em>Policy</em>
           </h1>
-          <p>Last updated: October 16, 2026</p>
+          <p>Last updated: December 18, 2026</p>
         </div>
       </section>
       <section className="section">
@@ -87,7 +87,11 @@ export default function PrivacyPolicyPage() {
           <h2>3. Cookies</h2>
           <p>
             We use essential cookies for site functionality and may use
-            analytics cookies to understand aggregate usage. You can control
+            analytics and advertising cookies only with your consent. When
+            you first visit, our cookie consent banner lets you accept all
+            cookies or reject all non-essential cookies; your choice is
+            saved on your device and can be changed at any time from the
+            Cookie Settings link in the footer. You can also control
             cookies through your browser settings.
           </p>
           <h2>4. Third-Party Advertising</h2>
@@ -107,22 +111,51 @@ export default function PrivacyPolicyPage() {
             </a>
             .
           </p>
-          <h2>5. Data Security</h2>
+          <h2>5. Data Retention — How Long We Keep Your Information</h2>
+          <p>
+            We keep personal information only for as long as it is needed for
+            the purpose it was collected for. Contact and listing inquiries
+            are retained while we handle your request and for a reasonable
+            period afterwards in case of follow-up, then deleted. Account
+            information is kept while your account is active; when you ask
+            us to delete your account, we remove your personal data from our
+            active systems, except where we must keep a limited record to
+            comply with legal obligations or prevent fraud. Analytics data
+            is kept in aggregate form. Our data retention periods are
+            reviewed so that information is not stored longer than necessary.
+          </p>
+          <h2>6. Your Rights</h2>
+          <p>
+            Depending on where you live, you may have rights over your
+            personal data, including the right to access the information we
+            hold about you, the right to rectification of inaccurate data,
+            the right to erasure (deletion) of your data, the right to
+            object to or restrict certain processing, and the right to data
+            portability. To exercise any of these rights, email us at{" "}
+            <a href="mailto:contact@usaattorneys.company">
+              contact@usaattorneys.company
+            </a>{" "}
+            or use our <Link href="/contact">contact page</Link>. We will
+            respond to verified requests within a reasonable time. You can
+            also withdraw cookie consent at any time using the Cookie
+            Settings link in the footer.
+          </p>
+          <h2>7. Data Security</h2>
           <p>
             We take reasonable measures to protect your information, but no
             internet transmission is completely secure.
           </p>
-          <h2>6. Children&apos;s Privacy</h2>
+          <h2>8. Children&apos;s Privacy</h2>
           <p>
             This site is not directed at children under 13, and we do not
             knowingly collect their information.
           </p>
-          <h2>7. Changes</h2>
+          <h2>9. Changes</h2>
           <p>
             We may update this policy; the &quot;Last updated&quot; date above
             will reflect changes.
           </p>
-          <h2>8. Contact</h2>
+          <h2>10. Contact</h2>
           <p>
             Privacy questions? <Link href="/contact">Contact us</Link>.
           </p>
