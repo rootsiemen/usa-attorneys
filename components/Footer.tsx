@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PRACTICE_AREAS, ALL_STATES } from "@/lib/data";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 
 export function Footer() {
   const topPractices = PRACTICE_AREAS.slice(0, 6);
@@ -65,6 +66,9 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/terms">Terms of Service</Link>
+              </li>
+              <li>
+                <CookieSettingsButton />
               </li>
             </ul>
           </div>
