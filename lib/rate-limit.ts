@@ -22,7 +22,8 @@ const cleanupTimer = setInterval(() => {
 (cleanupTimer as unknown as { unref?: () => void }).unref?.();
 
 /**
- * Returns true if the request is allowed, false if rate-limited.
+ * Returns { allowed, retryAfterSec } — check `.allowed`, NOT the object
+ * itself (an object is always truthy; `!checkRateLimit(...)` never fires).
  * @param key  unique key (e.g. `claims:<ip>`)
  * @param max  max requests per window
  * @param windowMs  window length in ms

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureAdminTables, hashPassword } from "@/lib/admin-auth";
 import { getDb, isDbConfigured } from "@/lib/db";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { dbRateLimit } from "@/lib/auth-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -15,8 +16,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Database not configured" }, { status: 503 });
   }
   const ip = getClientIp(req);
-  if (!checkRateLimit(`admin-resettoken:${ip}`, 10, 60_000)) {
-    return NextResponse.json({ error: "Too many attempts — try again later" }, { status: 429 });
+  const ipLimit = await dbRateLimit("admin-resettoken", ip, 10, 60_000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts — try again later" },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
   }
   let body: Record<string, unknown>;
   try {
@@ -28,6 +33,15 @@ export async function POST(req: NextRequest) {
   const password = String(body.password ?? "");
   if (!token || token.length > 128) {
     return NextResponse.json({ error: "Invalid reset link" }, { status: 400 });
+  }
+  // Per-token limit: repeated guesses against one reset link are capped
+  // even when they come from many IPs.
+  const tokenLimit = await dbRateLimit("admin-resettoken-token", token, 10, 15 * 60_000);
+  if (!tokenLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts — try again later" },
+      { status: 429, headers: { "Retry-After": String(tokenLimit.retryAfterSec) } }
+    );
   }
   if (password.length < 10 || password.length > 128) {
     return NextResponse.json(

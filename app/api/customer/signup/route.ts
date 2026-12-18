@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createCustomer } from "@/lib/customers";
 import { isDbConfigured } from "@/lib/db";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { dbRateLimit } from "@/lib/auth-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -15,14 +16,28 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Database not configured" }, { status: 503 });
   }
   const ip = getClientIp(req);
-  if (!checkRateLimit(`customer-signup:${ip}`, 5, 60_000)) {
-    return NextResponse.json({ error: "Too many attempts — try again later" }, { status: 429 });
+  const ipLimit = await dbRateLimit("customer-signup", ip, 5, 60_000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts — try again later" },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
   }
   let body: Record<string, unknown>;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+  const signupEmail = String(body.email ?? "").trim().toLowerCase().slice(0, 160);
+  if (signupEmail) {
+    const emailLimit = await dbRateLimit("customer-signup-email", signupEmail, 5, 15 * 60_000);
+    if (!emailLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many attempts — try again later" },
+        { status: 429, headers: { "Retry-After": String(emailLimit.retryAfterSec) } }
+      );
+    }
   }
   const { customer, error } = await createCustomer(
     String(body.name ?? ""),

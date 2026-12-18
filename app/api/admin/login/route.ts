@@ -6,7 +6,13 @@ import {
   adminSessionCookie,
 } from "@/lib/admin-auth";
 import { getDb, isDbConfigured } from "@/lib/db";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import {
+  dbRateLimit,
+  checkAccountLock,
+  recordAccountFailure,
+  clearAccountFailures,
+} from "@/lib/auth-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +25,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Database not configured" }, { status: 503 });
   }
   const ip = getClientIp(req);
-  if (!checkRateLimit(`admin-login:${ip}`, 10, 60_000)) {
-    return NextResponse.json({ error: "Too many attempts — try again later" }, { status: 429 });
+  const ipLimit = await dbRateLimit("admin-login", ip, 10, 60_000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts — try again later" },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
   }
   let body: Record<string, unknown>;
   try {
@@ -32,6 +42,15 @@ export async function POST(req: NextRequest) {
   const password = String(body.password ?? "");
   if (!email || !password) {
     return NextResponse.json({ error: "Email and password are required" }, { status: 400 });
+  }
+  // Account lockout: 8 wrong tries in 15 min locks the account for 15 min,
+  // regardless of how many IPs the attacker rotates through.
+  const lock = await checkAccountLock("admin-login", email);
+  if (!lock.allowed) {
+    return NextResponse.json(
+      { error: "Too many failed attempts — this account is locked for 15 minutes" },
+      { status: 429, headers: { "Retry-After": String(lock.retryAfterSec) } }
+    );
   }
   try {
     await ensureAdminTables();
@@ -46,8 +65,10 @@ export async function POST(req: NextRequest) {
       ? await verifyPassword(password, String(row.password_hash))
       : await verifyPassword(password, "$2a$12$invalidinvalidinvalidinvalidinvalidinvalidinval");
     if (!ok || !row) {
+      await recordAccountFailure("admin-login", email);
       return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
     }
+    await clearAccountFailures("admin-login", email);
     const out = NextResponse.json({ ok: true });
     const c = adminSessionCookie(createAdminSessionValue(String(row.email)));
     out.cookies.set(c.name, c.value, {

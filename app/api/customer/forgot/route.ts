@@ -3,7 +3,8 @@ import { randomBytes } from "node:crypto";
 import { ensureCustomerResetColumns, validEmail } from "@/lib/customers";
 import { sendCustomerResetEmail, isEmailConfigured } from "@/lib/email";
 import { getDb, isDbConfigured } from "@/lib/db";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { dbRateLimit } from "@/lib/auth-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -17,8 +18,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Database not configured" }, { status: 503 });
   }
   const ip = getClientIp(req);
-  if (!checkRateLimit(`customer-forgot:${ip}`, 5, 60_000)) {
-    return NextResponse.json({ error: "Too many attempts — try again later" }, { status: 429 });
+  const ipLimit = await dbRateLimit("customer-forgot", ip, 5, 60_000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts — try again later" },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
   }
   let body: Record<string, unknown>;
   try {
@@ -29,6 +34,14 @@ export async function POST(req: NextRequest) {
   const email = String(body.email ?? "").trim().toLowerCase().slice(0, 160);
   if (!email || !validEmail(email)) {
     return NextResponse.json({ error: "Enter a valid email address" }, { status: 400 });
+  }
+  // Per-account limit: stops reset-email flooding / probing from many IPs.
+  const emailLimit = await dbRateLimit("customer-forgot-email", email, 5, 15 * 60_000);
+  if (!emailLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts — try again later" },
+      { status: 429, headers: { "Retry-After": String(emailLimit.retryAfterSec) } }
+    );
   }
 
   await ensureCustomerResetColumns();
