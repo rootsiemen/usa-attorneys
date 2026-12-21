@@ -68,6 +68,9 @@ export function Footer() {
                 <Link href="/terms">Terms of Service</Link>
               </li>
               <li>
+                <Link href="/editorial-policy">Editorial Policy</Link>
+              </li>
+              <li>
                 <CookieSettingsButton />
               </li>
             </ul>

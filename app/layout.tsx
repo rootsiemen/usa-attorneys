@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AuthProvider } from "@/components/AuthProvider";
 import { CookieConsent } from "@/components/CookieConsent";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { SITE_URL, SITE_NAME } from "@/lib/data";
 import "./globals.css";
 
@@ -60,12 +61,7 @@ export default function RootLayout({
           <CookieConsent />
         </AuthProvider>
         <Analytics />
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075805757065172"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        <AdSenseScript />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-24YEQJB85Y"

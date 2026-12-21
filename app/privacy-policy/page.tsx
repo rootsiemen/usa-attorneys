@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
           <h1>
             Privacy <em>Policy</em>
           </h1>
-          <p>Last updated: December 18, 2026</p>
+          <p>Last updated: December 21, 2026</p>
         </div>
       </section>
       <section className="section">
@@ -86,8 +86,11 @@ export default function PrivacyPolicyPage() {
           </p>
           <h2>3. Cookies</h2>
           <p>
-            We use essential cookies for site functionality and may use
-            analytics and advertising cookies only with your consent. When
+            We use essential cookies for site functionality. Analytics
+            cookies (Google Analytics) and advertising cookies (Google
+            AdSense) are used only with your consent: both start in a
+            denied state and are enabled only if you accept non-essential
+            cookies in the consent banner. When
             you first visit, our cookie consent banner lets you accept all
             cookies or reject all non-essential cookies; your choice is
             saved on your device and can be changed at any time from the
@@ -97,7 +100,8 @@ export default function PrivacyPolicyPage() {
           <h2>4. Third-Party Advertising</h2>
           <p>
             We may display ads served by third-party advertising companies,
-            including Google. These companies may use cookies (including the
+            including Google AdSense, on content pages only — advertising
+            code does not load on our legal, account, or form pages. These companies may use cookies (including the
             Google DoubleClick cookie) to serve ads based on your visits to
             this and other websites. Google&apos;s use of advertising cookies
             enables it and its partners to serve ads based on your visit to

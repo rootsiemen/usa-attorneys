@@ -86,21 +86,47 @@ export default function AboutPage() {
           </p>
           <h2>How Listings Work</h2>
           <p>
-            Attorneys can claim a free listing for their firm so potential
-            clients can find them by state and practice area. We do not invent
-            or publish attorney profiles — every listing is claimed and
-            provided by the firm itself.
+            Most attorney profiles in this directory are{" "}
+            <strong>unclaimed</strong>. They are compiled by our team from
+            publicly available records — such as state bar and court
+            listings and firms&apos; own public websites — so visitors can
+            find attorneys by state and practice area. An unclaimed profile
+            has <strong>not</strong> been supplied, reviewed, or verified by
+            the attorney or firm named on it, and it is labelled
+            &quot;Unclaimed Profile&quot; on the page.
+          </p>
+          <p>
+            Attorneys and firms can claim their profile for free. Only after
+            a claim is approved does a listing become firm-supplied: the
+            firm can then correct its details and add information about its
+            practice. Until that happens, treat profile details as a
+            starting point and verify licensing and contact information with
+            your state bar association before hiring.
+          </p>
+          <h2>Editorial Standards</h2>
+          <p>
+            Our guides and settlement articles follow a published{" "}
+            <Link href="/editorial-policy">Editorial Policy</Link> covering
+            sources, methodology, corrections, and advertising disclosure.
+            Everything on this site is general legal information only — not
+            legal advice, and reading it does not create an attorney-client
+            relationship.
           </p>
           <h2>Our Promise</h2>
           <ul className="check-list">
             <li>Free for visitors, free for attorneys to list.</li>
-            <li>No fake reviews, no paid rankings, no invented profiles.</li>
+            <li>No fake reviews and no paid rankings. Unclaimed profiles are clearly labelled and built from public records.</li>
             <li>General legal information only — never a substitute for a lawyer.</li>
           </ul>
           <h2>Contact</h2>
           <p>
             Questions, corrections, or partnership inquiries?{" "}
-            <Link href="/contact">Get in touch</Link> — we read every message.
+            <Link href="/contact">Get in touch</Link> or email{" "}
+            <a href="mailto:contact@usaattorneys.company">
+              contact@usaattorneys.company
+            </a>{" "}
+            — we read every message. Attorneys who want a profile corrected
+            or removed can use the same route.
           </p>
           <DevCta />
         </div>

@@ -57,7 +57,7 @@ export default function TermsPage() {
           <h1>
             Terms of <em>Service</em>
           </h1>
-          <p>Last updated: October 16, 2026</p>
+          <p>Last updated: December 21, 2026</p>
           <p>
             <strong>Read this before you rely on any listing.</strong> One
             detail below decides what this directory can and cannot do.
@@ -77,9 +77,33 @@ export default function TermsPage() {
           <h2>2. Directory Listings</h2>
           <ul>
             <li>
-              Listings are claimed and supplied by the attorneys or firms
-              themselves. We do not independently verify credentials, though
-              we encourage users to check their state bar association.
+              Most listings are <strong>unclaimed profiles</strong> compiled
+              by us from publicly available records (for example state bar
+              and court listings and firms&apos; public websites). An
+              unclaimed profile has not been supplied, reviewed, or verified
+              by the attorney or firm named on it.
+            </li>
+            <li>
+              A listing becomes firm-supplied only after the attorney or
+              firm claims it and the claim is approved. Claimed listings are
+              labelled as claimed; unclaimed listings are labelled
+              &quot;Unclaimed Profile&quot;.
+            </li>
+            <li>
+              We do not independently verify credentials, licensing status,
+              or contact details on unclaimed profiles. Always check your
+              state bar association before hiring an attorney.
+            </li>
+            <li>
+              Attorneys may request a correction or removal of their
+              profile at any time via our{" "}
+              <Link href="/contact">contact page</Link> or{" "}
+              <a href="mailto:contact@usaattorneys.company">
+                contact@usaattorneys.company
+              </a>
+              . See our{" "}
+              <Link href="/editorial-policy">Editorial Policy</Link> for how
+              profiles are sourced and corrected.
             </li>
             <li>
               We may refuse, edit, or remove any listing at our discretion,

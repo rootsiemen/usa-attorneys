@@ -174,10 +174,11 @@ export default async function HomePage() {
                     <use href="#i-check" />
                   </svg>
                 </div>
-                <strong>No Fake Listings</strong>
+                <strong>Clearly Labelled Listings</strong>
                 <span>
-                  We never invent attorney profiles. Firms claim and verify
-                  their own listings.
+                  Profiles built from public records are labelled
+                  &quot;Unclaimed&quot; until the firm claims and verifies
+                  its own listing.
                 </span>
               </div>
             </div>

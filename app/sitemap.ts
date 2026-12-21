@@ -42,6 +42,7 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/privacy-policy",
     "/terms",
+    "/editorial-policy",
     "/list-your-firm",
     "/blog",
     "/tools",
