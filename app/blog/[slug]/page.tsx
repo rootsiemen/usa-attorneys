@@ -245,6 +245,7 @@ export default async function BlogPostPage({
 
   const faqs = post.faqs ?? [];
   const sources = sourceLinks(post.html);
+  const hasSourcesSection = /<h[23][^>]*>\s*Sources\b/i.test(post.html);
   const faqLd =
     faqs.length > 0
       ? {
@@ -341,6 +342,11 @@ export default async function BlogPostPage({
                       </li>
                     ))}
                   </ul>
+                ) : hasSourcesSection ? (
+                  <p>
+                    The specific announcements, filings, and guidance behind
+                    the figures are named in the Sources section above.
+                  </p>
                 ) : (
                   <p>
                     This article does not yet link external primary sources;
