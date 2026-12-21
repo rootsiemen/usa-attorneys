@@ -22,6 +22,8 @@ import { AttorneyRating } from "@/components/AttorneyRating";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import { getRatingSummary, getUserRating } from "@/lib/ratings";
 import { getServerSession } from "next-auth";
+import { TOOLS } from "@/lib/tools";
+import { getAllPostSummariesMerged } from "@/lib/posts";
 import { authOptions } from "@/lib/auth";
 
 export async function generateStaticParams() {
@@ -110,6 +112,17 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
     .map((s) => getPractice(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const primaryArea = areas[0];
+  const relatedTools = TOOLS.filter((tool) =>
+    attorney.practiceAreas.includes(tool.practiceSlug)
+  ).slice(0, 3);
+  const allPosts = await getAllPostSummariesMerged().catch(() => []);
+  const relatedGuides = allPosts
+    .filter(
+      (p) =>
+        attorney.practiceAreas.includes(p.practiceArea) ||
+        (state && p.state === state.slug)
+    )
+    .slice(0, 3);
 
   // Same-state attorneys for the "more attorneys" links: same city
   // first, then a sample from other cities in the state. Both windows
@@ -332,6 +345,48 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
             </p>
           )}
 
+          <h2>Profile Facts</h2>
+          <table>
+            <tbody>
+              <tr><th>Attorney</th><td>{attorney.name}</td></tr>
+              {attorney.firm && (<tr><th>Firm</th><td>{attorney.firm}</td></tr>)}
+              <tr><th>Location</th><td>{attorney.city}{state ? `, ${state.name}` : ""}</td></tr>
+              {areas.length > 0 && (
+                <tr><th>Practice areas</th><td>{areas.map((p) => p.title).join(", ")}</td></tr>
+              )}
+              <tr><th>Phone</th><td>{attorney.phone || "Not listed"}</td></tr>
+              <tr><th>Address</th><td>{attorney.address || "Not listed"}</td></tr>
+              <tr><th>Website</th><td>{attorney.website ? (
+                <a href={attorney.website} target="_blank" rel="noopener noreferrer">
+                  {attorney.website.replace(/^https?:\/\//, "")}
+                </a>
+              ) : "Not listed"}</td></tr>
+              {typeof attorney.yearsLicensed === "number" && (
+                <tr><th>Years licensed</th><td>{attorney.yearsLicensed}</td></tr>
+              )}
+              <tr><th>Profile status</th><td>{attorney.claimed ? "Claimed by the attorney/firm" : "Unclaimed — compiled from public records"}</td></tr>
+            </tbody>
+          </table>
+
+          <div className="notice">
+            <h2 style={{ marginTop: 0 }}>How this profile was compiled</h2>
+            <p>
+              {attorney.claimed
+                ? "This profile has been claimed, so the attorney or firm can update its details. Licensing and credentials should still be confirmed with the relevant state bar before you hire."
+                : "This is an unclaimed profile compiled from public records such as state bar and court listings and firms' public websites. The attorney has not supplied, reviewed, or verified these details, and USA Attorneys does not verify licensing or credentials. Confirm the attorney's licence and disciplinary record with the relevant state bar before you hire."}
+            </p>
+            <p>
+              See our <Link href="/editorial-policy">editorial policy</Link> for
+              sourcing and corrections. Spot an error?{" "}
+              <Link href="/contact">Request a correction or removal</Link>.
+              {attorney.claimed ? null : (
+                <> Are you {attorney.name}?{" "}
+                <Link href={`/claim/${attorney.slug}`}>Claim this profile free</Link>{" "}
+                to update it.</>
+              )}
+            </p>
+          </div>
+
           <h2>Contact</h2>
           {attorney.phone ? (
             <p>
@@ -371,11 +426,19 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
             </p>
           )}
 
-          <h2>Book an Appointment</h2>
+          <h2>{attorney.claimed ? "Book an Appointment" : "Request a Callback"}</h2>
           <p>
-            Request an appointment with {attorney.name}
-            {attorney.firm ? ` at ${attorney.firm}` : ""}. The firm will
-            confirm the time by email.
+            {attorney.claimed ? (
+              <>Request an appointment with {attorney.name}
+              {attorney.firm ? ` at ${attorney.firm}` : ""}. The firm will
+              confirm the time by email.</>
+            ) : (
+              <>This profile is unclaimed, so {attorney.firm || "the firm"} has
+              not joined USA Attorneys and cannot confirm appointments here.
+              Send a callback request and USA Attorneys will pass it on where
+              a public contact route is available — or contact the firm
+              directly using the details above for a faster response.</>
+            )}
           </p>
           <AppointmentForm slug={attorney.slug} attorneyName={attorney.name} />
 
@@ -426,6 +489,29 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
                   .
                 </p>
               )}
+            </>
+          )}
+
+          {(state || areas.length > 0 || relatedGuides.length > 0 || relatedTools.length > 0) && (
+            <>
+              <h2>Related Guides &amp; Tools</h2>
+              <ul>
+                {state && (
+                  <li><Link href={`/attorneys/${state.slug}`}>{state.name} attorneys guide — fees, courts and legal aid</Link></li>
+                )}
+                {areas.map((p) => (
+                  <li key={p.slug}><Link href={`/${p.slug}`}>{p.title} — fees, FAQs and what to ask</Link></li>
+                ))}
+                {primaryArea?.costGuideLink && (
+                  <li><Link href={primaryArea.costGuideLink.href}>{primaryArea.costGuideLink.anchor}</Link></li>
+                )}
+                {relatedGuides.map((p) => (
+                  <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title}</Link></li>
+                ))}
+                {relatedTools.map((tool) => (
+                  <li key={tool.slug}><Link href={`/tools/${tool.slug}`}>{tool.name}</Link> — {tool.short}</li>
+                ))}
+              </ul>
             </>
           )}
 

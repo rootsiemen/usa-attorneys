@@ -41,6 +41,23 @@ const practiceLabel = (slug?: string) => {
   return p ? p.shortTitle : undefined;
 };
 
+/** External source links cited in the article body (unique, capped). */
+function sourceLinks(html: string): { href: string; label: string }[] {
+  const seen = new Set<string>();
+  const out: { href: string; label: string }[] = [];
+  const re = /<a[^>]+href="(https?:\/\/[^"]+)"/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html)) !== null && out.length < 8) {
+    const href = m[1].replace(/&amp;/g, "&");
+    let host = "";
+    try { host = new URL(href).hostname.replace(/^www\./, ""); } catch { continue; }
+    if (host === "usaattorneys.company" || seen.has(href)) continue;
+    seen.add(href);
+    out.push({ href, label: host });
+  }
+  return out;
+}
+
 /** First <img> URL in the rendered article body, if any. */
 function firstContentImage(html: string): string | undefined {
   const m = html.match(/<img[^>]+src="([^"]+)"/);
@@ -227,6 +244,7 @@ export default async function BlogPostPage({
   };
 
   const faqs = post.faqs ?? [];
+  const sources = sourceLinks(post.html);
   const faqLd =
     faqs.length > 0
       ? {
@@ -273,7 +291,9 @@ export default async function BlogPostPage({
           </div>
           <h1>{post.title}</h1>
           <p className="post-meta">
-            {formatPostDate(post.date)} · {post.readingMinutes} min read
+            {formatPostDate(post.date)} · {post.readingMinutes} min read ·
+            Editorial responsibility: Muhammad Raza Haider (
+            <Link href="/editorial-policy">editorial policy</Link>)
           </p>
         </div>
       </section>
@@ -298,6 +318,37 @@ export default async function BlogPostPage({
                   ))}
                 </section>
               )}
+
+              <div className="notice">
+                <h2 style={{ marginTop: 0 }}>Sources &amp; methodology</h2>
+                <p>
+                  Figures in this article are estimates drawn from the public
+                  sources cited below and in the text — court filings,
+                  settlement announcements, and official guidance where
+                  available. Settlement amounts vary with the facts of each
+                  case, liability, insurance limits, and state law, so treat
+                  every range as an estimate, not a promise. See our{" "}
+                  <Link href="/editorial-policy">editorial policy</Link> for how
+                  we research, check, and correct articles.
+                </p>
+                {sources.length > 0 ? (
+                  <ul>
+                    {sources.map((s) => (
+                      <li key={s.href}>
+                        <a href={s.href} target="_blank" rel="noopener noreferrer">
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    This article does not yet link external primary sources;
+                    check the relevant court or agency source before relying
+                    on any figure.
+                  </p>
+                )}
+              </div>
 
               <div className="disclaimer">
                 <strong>Legal disclaimer:</strong> {DISCLAIMER}

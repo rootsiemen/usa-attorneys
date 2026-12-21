@@ -15,7 +15,7 @@ function Stars({ value, size = 19 }: { value: number; size?: number }) {
 
 export function AttorneyRating({
   slug,
-  adminStars = 0,
+  adminStars: _adminStars = 0,
   initialAverage = 0,
   initialCount = 0,
   initialMine = 0,
@@ -58,26 +58,18 @@ export function AttorneyRating({
 
   return (
     <div style={{ marginTop: 10 }}>
-      {adminStars > 0 && (
-        <p style={{ margin: "0 0 4px", display: "flex", alignItems: "center", gap: 8 }}>
-          <Stars value={adminStars} />
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--green)" }}>
-            Directory Rating
+      {count > 0 ? (
+        <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <Stars value={average} />
+          <span style={{ fontSize: 14, color: "var(--ink)" }}>
+            <strong>{average.toFixed(1)}</strong> · {count} customer rating{count === 1 ? "" : "s"}
           </span>
         </p>
+      ) : (
+        <p style={{ margin: 0, fontSize: 14, color: "var(--ink)" }}>
+          No customer ratings yet
+        </p>
       )}
-      <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-        <Stars value={average} />
-        <span style={{ fontSize: 14, color: "var(--ink)" }}>
-          {count > 0 ? (
-            <>
-              <strong>{average.toFixed(1)}</strong> · {count} customer rating{count === 1 ? "" : "s"}
-            </>
-          ) : (
-            "No customer ratings yet"
-          )}
-        </span>
-      </p>
       <div style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
         <span style={{ fontSize: 13.5, color: "var(--muted)", marginRight: 2 }}>
           {mine > 0 ? `Your rating: ${mine}/5 — tap to change:` : "Rate this attorney:"}
