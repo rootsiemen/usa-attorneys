@@ -62,6 +62,20 @@ export default function EditorialPolicyPage() {
       </section>
       <section className="section">
         <div className="container prose">
+          <h2>Operator and Editorial Responsibility</h2>
+          <p>
+            USA Attorneys is operated by <strong>Muhammad Raza Haider</strong>,
+            who holds editorial responsibility for this site: directory
+            sourcing, guide and settlement-article standards, corrections,
+            and advertising disclosure. Editorial questions and correction
+            requests can be sent via the{" "}
+            <Link href="/contact">contact page</Link> or{" "}
+            <a href="mailto:contact@usaattorneys.company">
+              contact@usaattorneys.company
+            </a>
+            .
+          </p>
+
           <h2>General Legal Information Only</h2>
           <p>
             Everything published on USA Attorneys is general legal

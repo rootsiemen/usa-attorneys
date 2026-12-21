@@ -66,6 +66,18 @@ export default function ContactPage() {
       </section>
       <section className="section">
         <div className="container">
+          <div className="prose">
+            <p>
+              USA Attorneys is operated by{" "}
+              <strong>Muhammad Raza Haider</strong>. For directory questions,
+              listing corrections or removal requests, and editorial
+              concerns, use the form below or email{" "}
+              <a href="mailto:contact@usaattorneys.company">
+                contact@usaattorneys.company
+              </a>
+              .
+            </p>
+          </div>
           <ContactForm />
         </div>
       </section>

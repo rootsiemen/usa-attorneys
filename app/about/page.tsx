@@ -103,6 +103,17 @@ export default function AboutPage() {
             starting point and verify licensing and contact information with
             your state bar association before hiring.
           </p>
+          <h2>Who Operates This Site</h2>
+          <p>
+            USA Attorneys is operated by <strong>Muhammad Raza Haider</strong>,
+            who is responsible for the directory, its editorial content, and
+            correction requests. You can reach the operator through the{" "}
+            <Link href="/contact">contact page</Link> or at{" "}
+            <a href="mailto:contact@usaattorneys.company">
+              contact@usaattorneys.company
+            </a>
+            .
+          </p>
           <h2>Editorial Standards</h2>
           <p>
             Our guides and settlement articles follow a published{" "}
