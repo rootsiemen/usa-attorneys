@@ -22,6 +22,7 @@ import {
 import { DevCta } from "@/components/DevCta";
 import { JsonLd } from "@/components/JsonLd";
 import { capDescription } from "@/lib/seo";
+import { PRIMARY_SOURCES } from "@/lib/primary-sources";
 
 const DISCLAIMER =
   "This article is for general information only and is not legal advice. For advice about your situation, consult a licensed attorney in your state.";
@@ -244,7 +245,13 @@ export default async function BlogPostPage({
   };
 
   const faqs = post.faqs ?? [];
-  const sources = sourceLinks(post.html);
+  const bodySources = sourceLinks(post.html);
+  const curated = PRIMARY_SOURCES[post.slug] ?? [];
+  const seenHrefs = new Set(curated.map((s) => s.href));
+  const sources = [
+    ...curated,
+    ...bodySources.filter((s) => !seenHrefs.has(s.href)),
+  ].slice(0, 8);
   const hasSourcesSection = /<h[23][^>]*>\s*Sources\b/i.test(post.html);
   const faqLd =
     faqs.length > 0
