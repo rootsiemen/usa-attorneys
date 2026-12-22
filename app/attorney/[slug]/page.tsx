@@ -14,6 +14,7 @@ import {
   getAttorneysByState,
 } from "@/lib/attorneys-db";
 import type { Attorney } from "@/lib/data";
+import { isIndexableProfile } from "@/lib/profile-indexing";
 import { DevCta } from "@/components/DevCta";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/Reviews";
@@ -61,6 +62,11 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // Sparse unclaimed no-bio profiles: noindex,follow (see
+    // lib/profile-indexing.ts). Claimed/bio/traffic profiles index.
+    robots: isIndexableProfile(attorney)
+      ? undefined
+      : { index: false, follow: true },
     alternates: { canonical: url },
     openGraph: {
       title: `${attorney.name} | ${SITE_NAME}`,

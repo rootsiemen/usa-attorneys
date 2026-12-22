@@ -5,7 +5,7 @@ import {
   PRACTICE_AREAS
 } from "@/lib/data";
 import {
-  getAllAttorneySlugs,
+  getIndexableAttorneySlugs,
 } from "@/lib/attorneys-db";
 import { getAllPostSummariesMerged } from "@/lib/posts";
 import { TOOLS } from "@/lib/tools";
@@ -85,7 +85,7 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const [attorneySlugs, posts] = await Promise.all([
-    getAllAttorneySlugs(),
+    getIndexableAttorneySlugs(),
     getAllPostSummariesMerged(),
   ]);
 

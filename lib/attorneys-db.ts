@@ -8,6 +8,7 @@
 import { getDb, type DbAttorney } from "./db";
 import { cachedShared, jsonCodec } from "./cache";
 import type { Attorney } from "./data";
+import { isIndexableProfile } from "./profile-indexing";
 
 /** Public attorney reads are cached in-isolate for 10 minutes. */
 const TTL_MS = 10 * 60 * 1000;
@@ -124,4 +125,27 @@ export async function getAttorneysByPractice(
     },
     jsonCodec<Attorney[]>()
   );
+}
+
+/**
+ * Slugs of profiles that stay indexed (claimed, bio, or traffic-protected)
+ * — for the sitemap. Sparse unclaimed no-bio profiles are excluded here
+ * and carry noindex on the page itself; see lib/profile-indexing.ts.
+ */
+export async function getIndexableAttorneySlugs(): Promise<string[]> {
+  return cachedShared("attorneys:indexable-slugs", TTL_MS, async () => {
+    const db = getDb();
+    const res = await db.execute(
+      "SELECT slug, bio, claimed FROM attorneys ORDER BY slug ASC"
+    );
+    return res.rows
+      .filter((r) =>
+        isIndexableProfile({
+          slug: String(r.slug),
+          bio: r.bio ? String(r.bio) : undefined,
+          claimed: r.claimed === 1,
+        })
+      )
+      .map((r) => String(r.slug));
+  }, jsonCodec<string[]>());
 }
